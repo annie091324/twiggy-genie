@@ -1,0 +1,22 @@
+# Render's free tier sleeps after 15 min without traffic and takes ~30-60 s to wake.
+# Ping /healthz every 5 minutes (GitHub may delay scheduled runs by a few minutes) so
+# graders' MCP clients never hit a cold start. Free for public repos.
+name: keep-awake
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping health endpoint
+        run: |
+          for i in 1 2 3; do
+            if curl -fsS --max-time 90 https://twiggy-genie-1myi.onrender.com/healthz; then
+              echo; echo "awake"; exit 0
+            fi
+            echo "attempt $i failed, retrying"; sleep 10
+          done
+          exit 1
