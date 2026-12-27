@@ -236,7 +236,7 @@ def get_menu(user_id: str, restaurant_id: str, avoid_allergens: list[str] | None
 
 def _cart_rows(con, user_id: str):
     return con.execute(
-        "SELECT d.*, ci.qty FROM cart_items ci JOIN dishes d ON d.id = ci.dish_id "
+        "SELECT d.*, ci.qty, ci.for_users FROM cart_items ci JOIN dishes d ON d.id = ci.dish_id "
         "WHERE ci.user_id=? ORDER BY d.id", (user_id,)).fetchall()
 
 
@@ -250,7 +250,13 @@ def _cart_summary(con, user_id: str, profile: Profile) -> dict:
     items, warnings = [], []
     for row in rows:
         d = _dish(row)
-        reason = dish_block_reason(profile.diet, profile.allergens, d)
+        # Group-order lines are checked against the friend(s) who chose them, not the host.
+        owners = json.loads(row["for_users"]) if row["for_users"] else None
+        if owners:
+            reason = next((r for r in (dish_block_reason(p.diet, p.allergens, d)
+                                       for p in (get_profile(u) for u in owners)) if r), None)
+        else:
+            reason = dish_block_reason(profile.diet, profile.allergens, d)
         if reason:
             warnings.append(f"BLOCKED: {reason}. Remove it before ordering.")
         items.append({"dish_id": d["id"], "name": d["name"], "qty": row["qty"],
@@ -320,8 +326,9 @@ def add_to_cart(user_id: str, dish_id: str, qty: int = 1,
         new_qty = qty + (existing["qty"] if existing else 0)
         if new_qty > MAX_QTY_PER_ITEM:
             raise CommerceError("INVALID_QUANTITY", f"At most {MAX_QTY_PER_ITEM} of one dish")
-        con.execute("INSERT INTO cart_items VALUES (?,?,?) ON CONFLICT(user_id, dish_id) DO "
-                    "UPDATE SET qty=excluded.qty", (user_id, d["id"], new_qty))
+        con.execute("INSERT INTO cart_items (user_id, dish_id, qty) VALUES (?,?,?) "
+                    "ON CONFLICT(user_id, dish_id) DO UPDATE SET qty=excluded.qty",
+                    (user_id, d["id"], new_qty))
         summary = _cart_summary(con, user_id, profile)
     summary["added"] = {"dish_id": d["id"], "name": d["name"], "qty_added": qty}
     return summary

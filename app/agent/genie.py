@@ -154,8 +154,12 @@ async def run_turn(session: Session, text: str, mode: str = "auto"):
             reason = f"{type(e).__name__}: {str(e)[:160]}"
             if mode == "auto" and isinstance(e, _LLMUnavailable):
                 # Nothing ran yet, so the offline planner can take this turn safely.
-                events.append({"type": "notice", "text": f"LLM unavailable ({reason}); "
-                               "using offline planner."})
+                busy = "429" in reason or "RateLimit" in reason
+                events.append({"type": "notice", "text": (
+                    "The AI model is busy right now (free-tier limit), so Genie is using its offline "
+                    "planner for this turn. Same tools, same safety checks." if busy else
+                    "The AI model is unavailable right now, so Genie is using its offline planner for "
+                    "this turn. Same tools, same safety checks.")})
                 used = "planner"
             else:
                 # Explicit LLM mode (e.g. evals) never falls back silently: report it.
@@ -241,6 +245,13 @@ class _SyncBridge:
 
 
 # --- LLM loop -----------------------------------------------------------------------
+
+def _public_error(e: Exception) -> str:
+    """Provider error safe to show publicly: no organization or account identifiers."""
+    msg = re.sub(r"\s*in organization `[^`]*`", "", str(e))
+    msg = re.sub(r"\borg_[A-Za-z0-9]+", "org_…", msg)
+    return f"{type(e).__name__}: {msg[:120]}"
+
 
 # Last LLM call outcome, shown on /status (no secrets, provider message trimmed).
 LLM_HEALTH: dict = {"last_ok_at": None, "last_error_at": None, "last_error": None}
@@ -333,7 +344,7 @@ async def _llm_turn(session: Session, text: str, belt: ToolBelt, events: list):
                 model=config.LLM_MODEL, messages=msgs, tools=tools, temperature=0.2,
                 stream=True, stream_options={"include_usage": True}, **extra_args)
         except Exception as e:  # network, auth, quota
-            LLM_HEALTH.update(last_error_at=time.time(), last_error=f"{type(e).__name__}: {str(e)[:160]}")
+            LLM_HEALTH.update(last_error_at=time.time(), last_error=_public_error(e))
             if step == 0:
                 raise _LLMUnavailable(f"{type(e).__name__}: {str(e)[:200]}") from e
             raise

@@ -13,7 +13,7 @@
                                  └── /mcp ──► MCPAuth ──► MCPServer (app/mcp_server.py)
                                                              └─ tools → app/commerce.py
                                                                          ├─ guardrails.py
-                                                                         └─ SQLite (app/db.py)
+                                                                         └─ Postgres (Neon) or SQLite (app/db.py)
 ```
 
 ## Layers and why
@@ -30,15 +30,31 @@
    context variable instead of an HTTP header. There's one code path, so Genie tests also exercise
    the MCP tools.
 
-## Data model (SQLite, `db.py`)
+## Data model (`db.py`: Postgres in production, SQLite locally)
 
 `users` (bcrypt hash) · `profiles` (city, lat/lng, diet CHECK, allergens JSON, budget) ·
 `tokens` (**SHA-256 of** an opaque random token + expiry; a DB leak doesn't leak usable tokens) ·
 `restaurants`, `dishes` (seeded verbatim from the dataset, ids preserved) · `carts`, `cart_items`
-(one restaurant per cart, qty CHECK > 0) · `confirmations` · `orders` (items snapshot JSON,
+(one restaurant per cart, qty CHECK > 0; `for_users` records which group members chose a line) ·
+`group_orders`, `group_items` (per-member picks for a shared group order) · `confirmations` · `orders` (items snapshot JSON,
 address snapshot) · `order_events` (timeline). Writes are serialised through one process lock,
 which keeps read-modify-write sequences (cart edits, consuming a confirmation) atomic under
-SQLite's single-writer model. Swapping in Postgres would mean changing `db.py` only.
+both backends. Production runs on **Neon Postgres** (`DATABASE_URL`), so users and orders survive
+redeploys; without it the app uses SQLite. The SQL is written once: a small adapter in `db.py`
+translates placeholders, `INSERT OR IGNORE` and literal `%`, stores timestamps as double
+precision, and disables server-side prepared statements so it works behind Neon's pooler. CI runs
+the whole test suite and the evals on both SQLite and a real Postgres 16.
+
+## Group orders
+
+A group is one restaurant plus a share code. Each member adds dishes with their own token, and
+`groups.set_item` checks every pick against **that member's** profile, not the host's. Only the
+host can check out. Checkout copies the picks into the host's cart, and each `cart_items.for_users`
+records who chose that line. From there, nothing new is trusted: ordering is the usual
+`preview_order` → "yes" → `place_order`. The cart summary re-checks every group line against the
+diet and allergens of the members who chose it, so a friend's change of profile after adding a dish
+is still caught before the order goes out. Group operations reuse the same transaction helper,
+which supports nesting, so a checkout is all or nothing.
 
 ## Why the confirmation id lives in code
 
@@ -87,10 +103,23 @@ or sleeping hosts. Live tracking is an SSE endpoint that pushes on change.
 Dish ETA = `prep_minutes + travel`. Cart ETA = the slowest item + travel. User location defaults to
 the city centre and can be set in the profile.
 
+## Observability and outside-agent testing
+
+- `/status` (JSON at `/api/status`) runs a cached live self-test of the guardrails against the
+  production database: a forged confirmation id, a diet trap, an allergen trap, a closed
+  restaurant, and all 8 injected descriptions. It also shows the database backend, the MCP tools
+  with output schemas, which Genie brain is active with its last LLM success or error, and the
+  committed eval runs.
+- `evals/grader_sim.py` connects an outside LLM to `/mcp` with only the tool list and server
+  instructions, as the hidden tests do, and scores tasks from the server's real orders. It found
+  two issues the in-house evals missed (agents stalling on "which restaurant?", and name-only
+  search matches), both fixed in the server.
+
 ## Trade-offs and next steps
 
-- SQLite on an ephemeral disk is fine for a demo. For production, use Postgres and a persistent
-  token store.
+- One process holds one Postgres connection under a lock. That is right for a single small
+  instance; scaling out would mean a connection pool and row-level locking (`SELECT … FOR UPDATE`)
+  for consuming confirmations.
 - Genie sessions are in memory (bounded). Restarting forgets chat context, but never carts or orders.
 - The injection filter is pattern-based, and the code guarantees above don't depend on it.
   A classifier would catch paraphrases.

@@ -130,7 +130,8 @@ async def run_task(task: dict, base: str, llm: AsyncOpenAI, model: str, max_turn
                             r = await llm.chat.completions.create(model=model, messages=msgs, tools=tools, temperature=0.2,
                                                                   **({"reasoning_effort": "low"} if "gpt-oss" in model else {}))
                         except Exception as e:  # noqa: BLE001
-                            errors.append(f"{type(e).__name__}: {str(e)[:160]}")
+                            msg = re.sub(r"\s*in organization `[^`]*`", "", str(e))  # no account ids in reports
+                            errors.append(f"{type(e).__name__}: {msg[:160]}")
                             break
                         usage["in"] += r.usage.prompt_tokens if r.usage else 0
                         usage["out"] += r.usage.completion_tokens if r.usage else 0

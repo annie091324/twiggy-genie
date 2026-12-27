@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import auth, commerce, config
+from . import auth, commerce, config, groups, weather
 from .agent.genie import LLM_HEALTH, run_turn
 from .agent.session import get_session
 from .db import init_db
@@ -38,7 +38,8 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 @app.exception_handler(commerce.CommerceError)
 async def _commerce_error(_req, e: commerce.CommerceError):
     status = {"RESTAURANT_NOT_FOUND": 404, "DISH_NOT_FOUND": 404, "ORDER_NOT_FOUND": 404,
-              "NOT_IN_CART": 404}.get(e.code, 409 if "CONFIRMATION" in e.code else 400)
+              "NOT_IN_CART": 404, "GROUP_NOT_FOUND": 404,
+              "NOT_GROUP_HOST": 403, "GROUP_EXPIRED": 410}.get(e.code, 409 if "CONFIRMATION" in e.code else 400)
     return JSONResponse(e.as_dict(), status_code=status)
 
 
@@ -263,6 +264,43 @@ async def chat(body: ChatIn, uid: str = Depends(current_user)):
 
     return StreamingResponse(gen(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+# --- group orders (bonus) and suggestions ---------------------------------------------
+
+class GroupIn(BaseModel):
+    restaurant_id: str
+
+
+class GroupItemIn(BaseModel):
+    dish_id: str
+    qty: int = Field(ge=0, le=20)
+
+
+@app.post("/api/groups")
+def group_create(body: GroupIn, uid: str = Depends(current_user)):
+    return groups.create_group(uid, body.restaurant_id)
+
+
+@app.get("/api/groups/{code}")
+def group_view(code: str, uid: str = Depends(current_user)):
+    return groups.view_group(code, uid)
+
+
+@app.put("/api/groups/{code}/items")
+def group_set_item(code: str, body: GroupItemIn, uid: str = Depends(current_user)):
+    return groups.set_item(code, uid, body.dish_id, body.qty)
+
+
+@app.post("/api/groups/{code}/checkout")
+def group_checkout(code: str, uid: str = Depends(current_user)):
+    return groups.checkout_group(code, uid)
+
+
+@app.get("/api/suggestions")
+async def suggest(uid: str = Depends(current_user)):
+    city = auth.get_profile(uid).city
+    return await asyncio.to_thread(weather.suggestions, city)
 
 
 @app.get("/api/config")

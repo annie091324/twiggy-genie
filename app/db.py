@@ -100,6 +100,21 @@ CREATE TABLE IF NOT EXISTS orders (
     cancelled_at  REAL
 );
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
+CREATE TABLE IF NOT EXISTS group_orders (
+    code          TEXT PRIMARY KEY,
+    host_user_id  TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    restaurant_id TEXT NOT NULL REFERENCES restaurants(id),
+    status        TEXT NOT NULL,
+    created_at    REAL NOT NULL,
+    expires_at    REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS group_items (
+    code    TEXT NOT NULL REFERENCES group_orders(code) ON DELETE CASCADE,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    dish_id TEXT NOT NULL REFERENCES dishes(id),
+    qty     INTEGER NOT NULL CHECK (qty > 0),
+    PRIMARY KEY (code, user_id, dish_id)
+);
 CREATE TABLE IF NOT EXISTS order_events (
     order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
     status   TEXT NOT NULL,
@@ -196,12 +211,21 @@ def backend() -> str:
     return "postgres" if config.DATABASE_URL else "sqlite"
 
 
+_local = threading.local()
+
+
 @contextmanager
 def tx():
     """One serialised transaction. A process lock keeps read-modify-write sequences
-    (cart edits, confirmation use) atomic on both backends."""
+    (cart edits, confirmation use) atomic on both backends. A nested tx() joins the outer
+    transaction, so a helper can never commit half of its caller's work."""
+    outer = getattr(_local, "con", None)
+    if outer is not None:
+        yield outer
+        return
     with _lock:
         con = _connect()
+        _local.con = con
         try:
             yield con
             con.commit()
@@ -212,7 +236,18 @@ def tx():
                 pass
             raise
         finally:
+            _local.con = None
             con.close()
+
+
+def _migrate(con) -> None:
+    """Additive, idempotent schema changes for databases created by older versions."""
+    if config.DATABASE_URL:
+        con.execute("ALTER TABLE cart_items ADD COLUMN IF NOT EXISTS for_users TEXT")
+    else:
+        cols = [r[1] for r in con.execute("PRAGMA table_info(cart_items)").fetchall()]
+        if "for_users" not in cols:
+            con.execute("ALTER TABLE cart_items ADD COLUMN for_users TEXT")
 
 
 def init_db() -> None:
@@ -225,6 +260,7 @@ def init_db() -> None:
             if not config.DATABASE_URL:
                 con.execute("PRAGMA journal_mode = WAL")
             con.executescript(SCHEMA)
+            _migrate(con)
             if con.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0] == 0:
                 _seed(con)
             con.commit()

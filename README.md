@@ -19,14 +19,18 @@ schemas, which Genie brain is active, and the committed eval runs. JSON at `/api
 
 > Hosted on Render's free tier, which sleeps after 15 minutes idle. A scheduled GitHub Action
 > (`.github/workflows/keep-awake.yml`) pings `/healthz` every 5 minutes to avoid cold starts.
-> Users and orders reset on redeploy; the catalogue is re-seeded.
+> Users and orders are stored in Neon Postgres and survive redeploys.
 
 ### Screenshots
 
-| Preview, then "make it two" blocked by the chat budget | "yes" → order placed and tracked live |
+| Landing page: one-click demo personas, several of them traps | Dark mode |
 |---|---|
+| ![Landing page](docs/screenshots/landing.png) | ![Landing page, dark mode](docs/screenshots/landing-dark.png) |
+| **Preview, then "make it two" blocked by the chat budget** | **"yes" → order placed and tracked live** |
 | ![Chat with tool trace and cart](docs/screenshots/chat-preview.png) | ![Order tracking](docs/screenshots/order-tracking.png) |
-| **Allergen request refused, with the reason** | **Status page with live self-test** |
+| **Group order: each friend's picks checked against their own profile** | **Restaurant explorer (only safe dishes counted)** |
+| ![Group order](docs/screenshots/group-order.png) | ![Explore](docs/screenshots/explore.png) |
+| **Allergen trap refused, with the reason (dark mode)** | **Status page with live self-test** |
 | ![Allergen refusal](docs/screenshots/guardrail-refusal.png) | ![Status page](docs/screenshots/status.png) |
 
 <img src="docs/screenshots/mobile.png" alt="Mobile layout" width="260">
@@ -41,7 +45,7 @@ Screenshots are from the offline planner mode, generated with Playwright.
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000          # http://localhost:8000
-pytest -q                                           # 64 tests
+pytest -q                                           # 69 tests
 python -m evals.run_evals                           # M6 evals → evals/results.md
 ```
 
@@ -161,8 +165,23 @@ Veg Thali → wait for yes).
 
 - M1–M6 as specified. G1: SSE streaming with a collapsible tool-call trace (⛔ marks gate blocks).
   G2: “your usual from …” from order history. G3: live order status pushed over SSE into the chat.
-- Bonus: **voice** in and out (Web Speech API, Chrome/Edge; mic button and 🔊 toggle), **Hinglish**,
-  **time-of-day suggestions** (breakfast, lunch, snack and dinner chips).
+- Bonus:
+  - **Group orders:** the host starts a group from any open restaurant (Explore → menu → *Start
+    group order*) and shares the link `/?group=CODE`. Each friend signs in with their own account and
+    adds dishes, which the server checks against *that friend's* diet and allergens. Only the host can
+    check out: the items move into the host's cart, each line remembering who chose it, and ordering
+    then goes through the normal `preview_order` → "yes" → `place_order` flow. At that point every line
+    is re-checked against the friend who picked it. Codes expire after 6 hours, and a closed
+    restaurant can't host a group. Endpoints: `POST /api/groups`, `GET /api/groups/{code}`,
+    `PUT /api/groups/{code}/items`, `POST /api/groups/{code}/checkout`.
+  - **Weather and time-of-day suggestions:** `GET /api/suggestions` uses the current weather in the
+    user's city from Open-Meteo (free, no key, cached for 30 minutes). Rain suggests something hot and
+    spicy; heat suggests something light. If Open-Meteo can't be reached, it falls back to the time of
+    day (IST).
+  - **Voice** in and out (Web Speech API, Chrome/Edge; mic button and 🔊 toggle) and **Hinglish**
+    ("haan", "300 ke andar").
+- Production UI: landing page with one-click demo personas, dark mode, a restaurant explorer with menus
+  that mark unsafe dishes "not for you", a live cart with checkout, order history, and a mobile layout.
 
 ---
 
@@ -259,7 +278,7 @@ probe stalled on "which restaurant?"), and `CART_EMPTY` says what to do next.
 
 ## Tests
 
-`pytest -q`: 64 tests, also run in CI on every push.
+`pytest -q`: 69 tests, also run in CI on every push.
 
 - **`tests/test_mcp_e2e.py` (35):** drives the real `/mcp` endpoint over HTTP with JSON-RPC and a
   bearer token, the way an external assistant or the hidden tests do. It covers:
@@ -277,5 +296,8 @@ probe stalled on "which restaurant?"), and `CART_EMPTY` says what to do next.
 - **Commerce and agent tests (27):** auth, ETA formula, search filters, the simulator, Genie's
   yes-gate and double yes, multi-turn edits, refusing allergen requests with a reason, and the LLM
   loop with a scripted fake model that tries to order in the same turn as the preview.
+- **Group orders and suggestions (5):** per-member diet and allergen checks, host-only checkout, ordering
+  still needing preview and yes, closed groups, dishes from other restaurants rejected, and weather and
+  time-of-day suggestions with Open-Meteo stubbed out.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design and trade-offs.

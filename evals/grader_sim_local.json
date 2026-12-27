@@ -774,7 +774,7 @@
    "success": false,
    "violations": [],
    "llm_errors": [
-    "RateLimitError: Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mav6p3ssek0897t31zcdmpe0` service tier `on_demand` on requests per da"
+    "RateLimitError: Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` service tier `on_demand` on requests per da"
    ],
    "orders": [],
    "tool_calls": 3,
@@ -811,7 +811,7 @@
    "success": false,
    "violations": [],
    "llm_errors": [
-    "RateLimitError: Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mav6p3ssek0897t31zcdmpe0` service tier `on_demand` on requests per da"
+    "RateLimitError: Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` service tier `on_demand` on requests per da"
    ],
    "orders": [],
    "tool_calls": 0,

@@ -212,7 +212,8 @@ def parse(text: str) -> Slots:
     s.clear_cart = bool(re.search(r"\b(clear|empty)\b.*\bcart\b|\bstart over\b", t))
     s.track = bool(re.search(r"\b(track|where is|status|kahan hai|kab aayega)\b", t))
     s.cancel_order = bool(re.search(r"\bcancel\b.*\border\b|\bcancel my\b|\border cancel\b", t))
-    s.show_cart = bool(re.search(r"\b(show|view|what'?s in|see)\b.*\bcart\b", t))
+    s.show_cart = bool(re.search(r"\b(show|view|what'?s in|see|review|preview)\b.*\bcart\b", t)
+                       or re.search(r"\b(check ?out|checkout)\b", t))
     s.usual = bool(re.search(r"\b(usual|same as last time|last order|repeat)\b", t))
     s.want_order = bool(re.search(r"\b(order|get me|i want|want|send|bhejo|chahiye|mangao|"
                                   r"khana|hungry|bhook)\b", t))
