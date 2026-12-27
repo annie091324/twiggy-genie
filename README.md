@@ -11,7 +11,10 @@ Three pieces in one deployable Python service:
 Genie calls **the same MCP tools** external assistants use (in-process, through the same
 `MCPServer` instance), so behaviour is identical in Claude, Cursor or Genie.
 
-**Live demo:** `<add your deployed URL here>` · MCP endpoint: `<URL>/mcp`
+**Live demo:** https://twiggy-genie-1myi.onrender.com · **MCP endpoint:** `https://twiggy-genie-1myi.onrender.com/mcp`
+
+> Hosted on Render's free tier: after 15 minutes idle the service sleeps, and the first request
+> takes about 30–60 s to wake it. Users and orders reset on redeploy; the catalogue is re-seeded.
 
 ---
 
@@ -41,7 +44,7 @@ disk is ephemeral; the catalogue is re-seeded on boot. Users and orders reset on
 ## Getting a test token (graders' contract)
 
 ```bash
-curl -s -X POST https://<host>/api/eval/token \
+curl -s -X POST https://twiggy-genie-1myi.onrender.com/api/eval/token \
   -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # → {"token":"tg_…"}
@@ -53,21 +56,21 @@ sign up at `/` or `POST /api/auth/signup`, then log in with `POST /api/auth/logi
 
 ## Connecting an MCP client
 
-Endpoint: `https://<host>/mcp` · Transport: Streamable HTTP · Header: `Authorization: Bearer <token>`
+Endpoint: `https://twiggy-genie-1myi.onrender.com/mcp` · Transport: Streamable HTTP · Header: `Authorization: Bearer <token>`
 
 **MCP Inspector:** `npx @modelcontextprotocol/inspector`. Choose *Streamable HTTP*, URL
-`https://<host>/mcp`, and add the header `Authorization: Bearer <token>`.
+`https://twiggy-genie-1myi.onrender.com/mcp`, and add the header `Authorization: Bearer <token>`.
 
 **Cursor** (`~/.cursor/mcp.json`):
 ```json
-{ "mcpServers": { "twiggy": { "url": "https://<host>/mcp",
+{ "mcpServers": { "twiggy": { "url": "https://twiggy-genie-1myi.onrender.com/mcp",
     "headers": { "Authorization": "Bearer <token>" } } } }
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`, via the `mcp-remote` bridge):
 ```json
 { "mcpServers": { "twiggy": { "command": "npx",
-    "args": ["mcp-remote", "https://<host>/mcp", "--header", "Authorization: Bearer <token>"] } } }
+    "args": ["mcp-remote", "https://twiggy-genie-1myi.onrender.com/mcp", "--header", "Authorization: Bearer <token>"] } } }
 ```
 
 **Python SDK smoke test:** `python scripts/mcp_smoke.py http://localhost:8000` uses the official
