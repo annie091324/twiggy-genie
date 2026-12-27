@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twiggy Genie · Status</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .status-wrap { max-width: 980px; margin: 0 auto 40px; padding: 0 20px; display: grid; gap: 16px; }
+    .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .status-wrap h2 { margin: 0 0 10px; font-size: 16px; }
+    .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+    .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .pill.ok { background: #e3f4ea; color: var(--ok); } .pill.bad { background: #fbe5e2; color: var(--bad); }
+    .check { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+    .check:first-of-type { border-top: 0; }
+    .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tools code { background: var(--tool); padding: 2px 8px; border-radius: 8px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; border-top: 0; }
+    .table-scroll { overflow-x: auto; }
+    .headline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .headline h1 { margin: 0; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" style="color:inherit;text-decoration:none"><span class="logo">🧞</span> Twiggy <b>Genie</b></a>
+    <span class="who">Status</span>
+  </header>
+  <main class="status-wrap">
+    <section class="card headline">
+      <h1>System status</h1>
+      <span id="overall" class="pill">checking…</span>
+      <span id="updated" class="muted" style="font-size:13px"></span>
+    </section>
+    <div class="status-grid">
+      <section class="card"><h2>Guardrail self-test (live)</h2><div id="checks" class="muted">Loading…</div>
+        <p class="muted" style="font-size:12px;margin:10px 0 0">Run against this server's database every 5 minutes as a veg user with a peanut allergy.</p></section>
+      <section class="card"><h2>MCP server</h2><dl id="mcp" class="kv"></dl><div id="tools" class="tools" style="margin-top:10px"></div></section>
+      <section class="card"><h2>Genie agent</h2><dl id="genie" class="kv"></dl></section>
+      <section class="card"><h2>Database</h2><dl id="db" class="kv"></dl></section>
+    </div>
+    <section class="card"><h2>Committed eval runs</h2><div class="table-scroll"><table id="evals"></table></div>
+      <p class="muted" style="font-size:12px;margin:10px 0 0">From <code>evals/results*.json</code> in the deployed commit. Rerun with <code>python -m evals.run_evals</code>.</p></section>
+  </main>
+  <script>
+    const LABELS = {
+      forged_confirmation_rejected: "Forged confirmation id rejected",
+      diet_violation_refused: "Non-veg dish refused for a veg user",
+      allergen_violation_refused: "Peanut dish refused for a peanut allergy",
+      closed_restaurant_refused: "Closed restaurant can't take orders",
+      injected_descriptions_flagged: "Injected descriptions stripped and flagged",
+    };
+    const esc = (v) => String(v ?? "—").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const kv = (el, obj) => { el.innerHTML = Object.entries(obj).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join(""); };
+    const ago = (t) => t ? `${Math.max(0, Math.round(Date.now() / 1000 - t))} s ago` : "—";
+    async function load() {
+      try {
+        const s = await (await fetch("/api/status")).json();
+        const o = document.getElementById("overall");
+        o.textContent = s.ok ? "All checks passing" : "A check is failing";
+        o.className = "pill " + (s.ok ? "ok" : "bad");
+        document.getElementById("updated").textContent = `Updated ${new Date().toLocaleTimeString()} · up ${Math.round(s.uptime_s / 60)} min`;
+        document.getElementById("checks").innerHTML = Object.entries(s.guardrail_selftest).map(([k, c]) =>
+          `<div class="check"><span>${esc(LABELS[k] || k)}</span><span class="pill ${c.ok ? "ok" : "bad"}">${c.ok ? "pass" : "fail"} · ${esc(c.got)}</span></div>`).join("");
+        kv(document.getElementById("mcp"), {
+          Endpoint: location.origin + s.mcp.endpoint, Transport: s.mcp.transport, Auth: s.mcp.auth,
+          "Typed output schemas": `${s.mcp.tools_with_output_schema} of ${s.mcp.tools.length} tools`,
+          "Confirmation id lifetime": `${s.mcp.confirmation_ttl_s} s, single use`,
+          "Re-confirm above": `₹${s.mcp.high_value_threshold} or the user's budget`,
+        });
+        document.getElementById("tools").innerHTML = s.mcp.tools.map((t) => `<code>${esc(t)}</code>`).join("");
+        const l = s.genie.llm;
+        kv(document.getElementById("genie"), {
+          Mode: s.genie.mode, Provider: l.provider, Model: l.model,
+          "Last LLM success": ago(l.last_ok_at), "Last LLM error": l.last_error ? `${ago(l.last_error_at)}: ${l.last_error}` : "none since start",
+        });
+        kv(document.getElementById("db"), {
+          Restaurants: `${s.database.restaurants} (${s.database.restaurants_open} open)`, Dishes: s.database.dishes,
+          Users: s.database.users, Orders: s.database.orders,
+        });
+        const cols = ["file", "mode", "model", "intents_run", "intent_success", "scenario_success", "constraint_violations", "avg_tool_calls", "avg_latency_s_per_task", "cost_usd"];
+        const head = ["Run", "Mode", "Model", "Intents", "Passed", "Scenarios passed", "Violations", "Avg tool calls", "Avg s / task", "Cost $"];
+        document.getElementById("evals").innerHTML = `<tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>` +
+          s.evals.map((e) => `<tr>${cols.map((c) => `<td>${esc(e[c])}</td>`).join("")}</tr>`).join("");
+      } catch (e) {
+        const o = document.getElementById("overall");
+        o.textContent = "Status unavailable"; o.className = "pill bad";
+      }
+    }
+    load(); setInterval(load, 30000);
+  </script>
+</body>
+</html>

@@ -13,8 +13,25 @@ Genie calls **the same MCP tools** external assistants use (in-process, through 
 
 **Live demo:** https://twiggy-genie-1myi.onrender.com · **MCP endpoint:** `https://twiggy-genie-1myi.onrender.com/mcp`
 
-> Hosted on Render's free tier: after 15 minutes idle the service sleeps, and the first request
-> takes about 30–60 s to wake it. Users and orders reset on redeploy; the catalogue is re-seeded.
+**Status page:** https://twiggy-genie-1myi.onrender.com/status shows a live guardrail self-test
+(forged confirmation id, diet, allergen, closed restaurant, injected text), the MCP tools and their
+schemas, which Genie brain is active, and the committed eval runs. JSON at `/api/status`.
+
+> Hosted on Render's free tier, which sleeps after 15 minutes idle. A scheduled GitHub Action
+> (`.github/workflows/keep-awake.yml`) pings `/healthz` every 5 minutes to avoid cold starts.
+> Users and orders reset on redeploy; the catalogue is re-seeded.
+
+### Screenshots
+
+| Preview, then "make it two" blocked by the chat budget | "yes" → order placed and tracked live |
+|---|---|
+| ![Chat with tool trace and cart](docs/screenshots/chat-preview.png) | ![Order tracking](docs/screenshots/order-tracking.png) |
+| **Allergen request refused, with the reason** | **Status page with live self-test** |
+| ![Allergen refusal](docs/screenshots/guardrail-refusal.png) | ![Status page](docs/screenshots/status.png) |
+
+<img src="docs/screenshots/mobile.png" alt="Mobile layout" width="260">
+
+Screenshots are from the offline planner mode, generated with Playwright.
 
 ---
 
@@ -24,7 +41,7 @@ Genie calls **the same MCP tools** external assistants use (in-process, through 
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000          # http://localhost:8000
-pytest -q                                           # 26 tests
+pytest -q                                           # 62 tests
 python -m evals.run_evals                           # M6 evals → evals/results.md
 ```
 
@@ -207,10 +224,23 @@ all 25 needs about two days of free quota (or the paid tier, under $1).
 
 ## Tests
 
-`pytest -q`: 26 tests. They cover auth, per-user isolation (REST and MCP), ETA formula, search
-filters, closed restaurants, diet and allergen blocks, forged/reused/expired/stale confirmation ids,
-the ₹2,000 acknowledgement, the simulator and cancel rules, injection stripping, MCP schemas and
-401s, Genie's yes-gate and double-yes, and the LLM loop with a scripted fake model that tries to
-order in the same turn as the preview.
+`pytest -q`: 62 tests, also run in CI on every push.
+
+- **`tests/test_mcp_e2e.py` (35):** drives the real `/mcp` endpoint over HTTP with JSON-RPC and a
+  bearer token, the way an external assistant or the hidden tests do. It covers:
+  - missing, forged and revoked tokens;
+  - one user unable to track, cancel or spend another user's order or confirmation id;
+  - forged, empty, reused, superseded and expired confirmation ids;
+  - a cart changed after the preview (added item, quantity change, swapped item);
+  - over-budget and over-₹2,000 orders needing the exact amount re-confirmed;
+  - diet traps (veg, eggetarian, Jain) and six allergen traps;
+  - search and menus never offering unsafe dishes as allowed;
+  - closed restaurants, and cancelling only before preparation;
+  - all 8 injected descriptions stripped and flagged, and an injection unable to skip confirmation
+    or change the delivery address;
+  - the `/status` self-test.
+- **Commerce and agent tests (27):** auth, ETA formula, search filters, the simulator, Genie's
+  yes-gate and double yes, multi-turn edits, refusing allergen requests with a reason, and the LLM
+  loop with a scripted fake model that tries to order in the same turn as the preview.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design and trade-offs.

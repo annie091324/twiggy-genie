@@ -209,6 +209,14 @@ class Planner:
         meal = any(w in text.lower() for w in MEAL_WORDS)
         actionable = slots.has_food_signal or ((slots.diet or slots.allergens or slots.max_total)
                                                and meal) or (slots.max_total and slots.want_order)
+        unsafe = [a for a in slots.wants_allergens
+                  if a in set(profile.allergens) | set(s.allergens) and a not in slots.allergens]
+        if unsafe and not actionable:
+            names = " and ".join(a.replace("_", " ") for a in unsafe)
+            s.last_question = "what"
+            return (f"I can't add anything with {names}: you're allergic to it, so Twiggy blocks "
+                    f"those dishes for you. Want something similar without {names}? Tell me a dish "
+                    "or cuisine and I'll only show safe options.")
         if not actionable:
             s.last_question = "what"
             return ("Happy to help! What are you in the mood for — say a dish (biryani, dosa, "

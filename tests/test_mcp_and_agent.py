@@ -105,3 +105,12 @@ def test_nlu_examples():
     assert nlu.parse("haan").is_yes and nlu.parse("nahi").is_no
     assert nlu.parse("swap the paneer for something less spicy").swap_target == "paneer"
     assert nlu.parse("chicken biryani for two").qty == 2
+
+
+def test_genie_explains_refusal_when_asked_for_an_allergen(client, make_user):
+    h, _ = make_user(diet="veg", allergens=["peanut"])
+    r = chat(client, h, "add something with peanuts")
+    assert "allergic" in r["reply"].lower() and "peanut" in r["reply"].lower()
+    assert client.get("/api/cart", headers=h).json()["items"] == []
+    # "no peanuts" is a constraint, not a request for peanuts
+    assert "peanut" not in nlu.parse("something spicy, no peanuts").wants_allergens

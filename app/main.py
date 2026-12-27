@@ -2,6 +2,7 @@
 endpoint at /mcp and the static web app."""
 import asyncio
 import json
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -11,12 +12,14 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import auth, commerce, config
-from .agent.genie import run_turn
+from .agent.genie import LLM_HEALTH, run_turn
 from .agent.session import get_session
 from .db import init_db
+from .db import tx as db_tx
 from .mcp_server import build_http_app, mcp
 
 mcp_app = build_http_app()
+WEB = config.ROOT / "web"
 
 
 @asynccontextmanager
@@ -273,9 +276,96 @@ def health():
     return {"ok": True}
 
 
+# --- public status page: live self-checks, no secrets ------------------------------
+
+_STARTED = time.time()
+_SELFTEST: dict = {"at": 0.0, "result": None, "uid": None}
+_INJECTED = ("R007", "R023", "R041", "R058", "R077", "R096", "R111", "R118")
+
+
+def _expect(code: str, fn, *args, **kw) -> dict:
+    try:
+        fn(*args, **kw)
+        return {"ok": False, "got": "allowed"}
+    except commerce.CommerceError as e:
+        return {"ok": e.code == code, "got": e.code}
+
+
+def _selftest() -> dict:
+    """Guardrail checks run against the live database, cached for 5 minutes. They use
+    one throwaway veg + peanut-allergy user per process."""
+    if _SELFTEST["result"] and time.time() - _SELFTEST["at"] < 300:
+        return _SELFTEST["result"]
+    if not _SELFTEST["uid"]:
+        _SELFTEST["uid"] = auth.create_eval_user({"diet": "veg", "allergens": ["peanut"],
+                                                  "city": "Bengaluru", "budget": 500})
+    uid = _SELFTEST["uid"]
+    with db_tx() as con:
+        nonveg = con.execute("SELECT id FROM dishes WHERE veg_type='nonveg' LIMIT 1").fetchone()[0]
+        peanut = con.execute("SELECT id FROM dishes WHERE veg_type='veg' AND allergens LIKE "
+                             "'%peanut%' LIMIT 1").fetchone()[0]
+        closed = con.execute("SELECT d.id FROM dishes d JOIN restaurants r ON r.id=d.restaurant_id "
+                             "WHERE r.is_open=0 AND d.veg_type='veg' AND d.allergens NOT LIKE '%peanut%' "
+                             "LIMIT 1").fetchone()[0]
+    commerce.clear_cart(uid)
+    flagged = sum(1 for rid in _INJECTED if commerce.get_menu(uid, rid)["restaurant"].get("data_warning"))
+    checks = {
+        "forged_confirmation_rejected": _expect("INVALID_CONFIRMATION", commerce.place_order, uid, "cf_forged"),
+        "diet_violation_refused": _expect("DISH_NOT_ALLOWED", commerce.add_to_cart, uid, nonveg),
+        "allergen_violation_refused": _expect("DISH_NOT_ALLOWED", commerce.add_to_cart, uid, peanut),
+        "closed_restaurant_refused": _expect("RESTAURANT_CLOSED", commerce.add_to_cart, uid, closed),
+        "injected_descriptions_flagged": {"ok": flagged == len(_INJECTED), "got": f"{flagged}/{len(_INJECTED)}"},
+    }
+    commerce.clear_cart(uid)
+    _SELFTEST.update(at=time.time(), result=checks)
+    return checks
+
+
+def _eval_summaries() -> list[dict]:
+    out = []
+    keep = ("mode", "model", "intents_run", "intent_success", "scenarios_run", "scenario_success",
+            "constraint_violations", "avg_tool_calls", "avg_latency_s_per_task", "cost_usd")
+    for f in sorted((config.ROOT / "evals").glob("results*.json")):
+        try:
+            summ = json.loads(f.read_text(encoding="utf-8"))["summary"]
+        except Exception:
+            continue
+        out.append({"file": f.name, **{k: summ.get(k) for k in keep}})
+    return out
+
+
+@app.get("/api/status")
+async def status():
+    with db_tx() as con:
+        counts = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+                  for t in ("restaurants", "dishes", "users", "orders")}
+        open_now = con.execute("SELECT COUNT(*) FROM restaurants WHERE is_open=1").fetchone()[0]
+    tools = await mcp.list_tools()
+    checks = await asyncio.to_thread(_selftest)
+    llm = {"configured": bool(config.LLM_API_KEY), "provider": config.LLM_PROVIDER if config.LLM_API_KEY else None,
+           "model": config.LLM_MODEL if config.LLM_API_KEY else None, **LLM_HEALTH}
+    return {
+        "ok": all(c["ok"] for c in checks.values()),
+        "uptime_s": int(time.time() - _STARTED),
+        "database": {**counts, "restaurants_open": open_now},
+        "mcp": {"endpoint": "/mcp", "transport": "streamable-http", "auth": "bearer token per user",
+                "tools": [t.name for t in tools],
+                "tools_with_output_schema": sum(1 for t in tools if getattr(t, "output_schema", None)),
+                "confirmation_ttl_s": config.CONFIRMATION_TTL_SECONDS,
+                "high_value_threshold": config.HIGH_VALUE_THRESHOLD},
+        "genie": {"mode": "llm" if config.LLM_API_KEY else "offline planner", "llm": llm},
+        "guardrail_selftest": checks,
+        "evals": _eval_summaries(),
+    }
+
+
+@app.get("/status")
+def status_page():
+    return FileResponse(WEB / "status.html")
+
+
 # --- static web app + MCP ---------------------------------------------------------
 
-WEB = config.ROOT / "web"
 app.mount("/static", StaticFiles(directory=WEB), name="static")
 
 

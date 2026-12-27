@@ -242,6 +242,10 @@ class _SyncBridge:
 
 # --- LLM loop -----------------------------------------------------------------------
 
+# Last LLM call outcome, shown on /status (no secrets, provider message trimmed).
+LLM_HEALTH: dict = {"last_ok_at": None, "last_error_at": None, "last_error": None}
+
+
 class _LLMUnavailable(Exception):
     pass
 
@@ -329,9 +333,11 @@ async def _llm_turn(session: Session, text: str, belt: ToolBelt, events: list):
                 model=config.LLM_MODEL, messages=msgs, tools=tools, temperature=0.2,
                 stream=True, stream_options={"include_usage": True}, **extra_args)
         except Exception as e:  # network, auth, quota
+            LLM_HEALTH.update(last_error_at=time.time(), last_error=f"{type(e).__name__}: {str(e)[:160]}")
             if step == 0:
                 raise _LLMUnavailable(f"{type(e).__name__}: {str(e)[:200]}") from e
             raise
+        LLM_HEALTH["last_ok_at"] = time.time()
         content, calls = "", {}
         async for chunk in stream:
             if getattr(chunk, "usage", None):

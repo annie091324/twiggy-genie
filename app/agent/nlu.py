@@ -71,6 +71,7 @@ class Slots:
     min_spice: int | None = None
     max_spice: int | None = None
     allergens: list[str] = field(default_factory=list)
+    wants_allergens: list[str] = field(default_factory=list)   # "something with peanuts"
     diet: str | None = None
     cuisine: str | None = None
     dish: str | None = None
@@ -140,6 +141,8 @@ def parse(text: str) -> Slots:
                 or re.search(rf"\b{p}\s+(nahi|mat)\b", t):
             if allergen not in s.allergens:
                 s.allergens.append(allergen)
+        elif re.search(rf"\b{p}\b", t) and allergen not in s.wants_allergens:
+            s.wants_allergens.append(allergen)
 
     if re.search(r"\bjain\b", t):
         s.diet = "jain"

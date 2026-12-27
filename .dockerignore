@@ -6,5 +6,5 @@ __pycache__/
 .git/
 .github/
 tests/
-evals/
+evals/__pycache__/
 scripts/

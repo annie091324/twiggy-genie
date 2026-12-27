@@ -53,8 +53,8 @@ button:disabled { opacity: .5; cursor: default; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 8px; }
 .chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); cursor: pointer; }
 .chip:hover { border-color: var(--brand); }
-.composer { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
-.composer input { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+.composer { display: flex; gap: 8px; padding: 12px 16px; min-width: 0; border-top: 1px solid var(--line); }
+.composer input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
 .mic-on { background: var(--bad) !important; color: #fff; }
 
 .side { display: flex; flex-direction: column; gap: 16px; }

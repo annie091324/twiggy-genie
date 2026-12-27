@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY web ./web
 COPY data ./data
+COPY evals ./evals
 RUN mkdir -p /data && useradd -m twiggy && chown -R twiggy /data /app
 USER twiggy
 EXPOSE 8000
