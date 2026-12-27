@@ -81,6 +81,7 @@ class Restaurant(_M):
 class SearchHit(Restaurant):
     fastest_eta_minutes: int
     matching_dish_count: int
+    matched_on: str | None = None
     matching_dishes: list[Dish]
 
 

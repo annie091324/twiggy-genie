@@ -293,3 +293,16 @@ def test_status_reports_passing_selftest_and_typed_tools(client):
     assert s["database"]["restaurants"] == 120 and s["database"]["dishes"] == 3000
     assert "api_key" not in json.dumps(s).lower()
     assert client.get("/status").status_code == 200
+
+
+def test_search_does_not_pass_off_name_only_matches_as_dishes(mcp):
+    # Bengaluru has no biryani; "Biryani Express 31" there is a dessert shop.
+    m = mcp(diet="nonveg", city="Bengaluru")
+    r = m.ok("search_restaurants", query="biryani")
+    assert all(h["matching_dishes"] == [] for h in r["restaurants"])
+    assert "No dish or cuisine matching 'biryani'" in r["note"]
+    # a real dish query still returns dish-level matches only
+    r = m.ok("search_restaurants", query="dosa", sort_by="price")
+    assert r["restaurants"] and all(h["matched_on"] == "dish or cuisine" for h in r["restaurants"])
+    assert all("dosa" in d["name"].lower() or "south indian" in h["cuisine"].lower()
+               for h in r["restaurants"] for d in h["matching_dishes"])
