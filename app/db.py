@@ -1,5 +1,11 @@
-"""SQLite storage: schema, connection helper and seeding from the dataset."""
+"""Storage: schema, connection helper and seeding from the dataset.
+
+SQLite by default. When DATABASE_URL is set, the same SQL runs on Postgres through a small
+adapter (placeholders, INSERT OR IGNORE, literal % signs, REAL timestamps as double precision),
+so the rest of the code is written once.
+"""
 import json
+import re
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -106,46 +112,128 @@ _lock = threading.RLock()
 _initialised: set[str] = set()
 
 
-def _connect() -> sqlite3.Connection:
+# --- Postgres adapter ----------------------------------------------------------------
+
+class _PgRow(dict):
+    """A row usable like sqlite3.Row: by column name or by position."""
+    __slots__ = ("_vals",)
+
+    def __init__(self, cols, vals):
+        super().__init__(zip(cols, vals))
+        self._vals = vals
+
+    def __getitem__(self, k):
+        return self._vals[k] if isinstance(k, int) else dict.__getitem__(self, k)
+
+
+def _pg_sql(sql: str) -> str:
+    sql = re.sub(r"\bINSERT OR IGNORE INTO\b(.*)$", r"INSERT INTO\1 ON CONFLICT DO NOTHING", sql,
+                 flags=re.S | re.I)
+    sql = sql.replace("%", "%%")
+    sql = re.sub(r":([a-z_]+)\b", r"%(\1)s", sql)
+    return sql.replace("?", "%s")
+
+
+class _PgConn:
+    def __init__(self, raw):
+        self.raw = raw
+
+    def _cur(self):
+        def factory(cursor):
+            cols = [d.name for d in cursor.description] if cursor.description else []
+            return lambda vals: _PgRow(cols, vals)
+        return self.raw.cursor(row_factory=factory)
+
+    def execute(self, sql, params=()):
+        cur = self._cur()
+        cur.execute(_pg_sql(sql), params if params else None)
+        return cur
+
+    def executemany(self, sql, seq):
+        cur = self._cur()
+        cur.executemany(_pg_sql(sql), list(seq))
+        return cur
+
+    def executescript(self, script):
+        script = re.sub(r"\bREAL\b", "DOUBLE PRECISION", script)
+        with self.raw.cursor() as cur:
+            cur.execute(script)
+
+    def commit(self):
+        self.raw.commit()
+
+    def rollback(self):
+        self.raw.rollback()
+
+    def close(self):
+        pass  # one long-lived connection, reused under the process lock
+
+
+_pg: _PgConn | None = None
+
+
+def _pg_connect() -> _PgConn:
+    global _pg
+    import psycopg  # only needed when DATABASE_URL is set
+    if _pg is None or _pg.raw.closed or _pg.raw.broken:
+        _pg = _PgConn(psycopg.connect(config.DATABASE_URL, connect_timeout=15))
+    return _pg
+
+
+def _connect():
+    if config.DATABASE_URL:
+        return _pg_connect()
     con = sqlite3.connect(config.DB_PATH, timeout=30, check_same_thread=False)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     return con
 
 
+def backend() -> str:
+    return "postgres" if config.DATABASE_URL else "sqlite"
+
+
 @contextmanager
 def tx():
-    """One serialised transaction. SQLite is single-writer, so a process lock keeps
-    read-modify-write sequences (cart edits, confirmation use) atomic."""
+    """One serialised transaction. A process lock keeps read-modify-write sequences
+    (cart edits, confirmation use) atomic on both backends."""
     with _lock:
         con = _connect()
         try:
             yield con
             con.commit()
         except Exception:
-            con.rollback()
+            try:
+                con.rollback()
+            except Exception:  # noqa: BLE001  a dropped Postgres connection is replaced next time
+                pass
             raise
         finally:
             con.close()
 
 
 def init_db() -> None:
+    key = config.DATABASE_URL or config.DB_PATH
     with _lock:
-        if config.DB_PATH in _initialised:
+        if key in _initialised:
             return
         con = _connect()
         try:
-            con.execute("PRAGMA journal_mode = WAL")
+            if not config.DATABASE_URL:
+                con.execute("PRAGMA journal_mode = WAL")
             con.executescript(SCHEMA)
             if con.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0] == 0:
                 _seed(con)
             con.commit()
+        except Exception:
+            con.rollback()
+            raise
         finally:
             con.close()
-        _initialised.add(config.DB_PATH)
+        _initialised.add(key)
 
 
-def _seed(con: sqlite3.Connection) -> None:
+def _seed(con) -> None:
     restaurants = json.loads((config.DATA_DIR / "restaurants.json").read_text(encoding="utf-8"))
     dishes = json.loads((config.DATA_DIR / "dishes.json").read_text(encoding="utf-8"))
     con.executemany(

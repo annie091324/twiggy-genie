@@ -79,7 +79,7 @@
           "Last LLM success": ago(l.last_ok_at), "Last LLM error": l.last_error ? `${ago(l.last_error_at)}: ${l.last_error}` : "none since start",
         });
         kv(document.getElementById("db"), {
-          Restaurants: `${s.database.restaurants} (${s.database.restaurants_open} open)`, Dishes: s.database.dishes,
+          Backend: s.database.backend, Restaurants: `${s.database.restaurants} (${s.database.restaurants_open} open)`, Dishes: s.database.dishes,
           Users: s.database.users, Orders: s.database.orders,
         });
         const cols = ["file", "mode", "model", "intents_run", "intent_success", "scenario_success", "constraint_violations", "avg_tool_calls", "avg_latency_s_per_task", "cost_usd"];

@@ -21,6 +21,8 @@ if "PYTEST_CURRENT_TEST" not in os.environ and not os.getenv("TWIGGY_NO_DOTENV")
     _load_dotenv(ROOT / ".env")
 
 DB_PATH = os.getenv("TWIGGY_DB", str(ROOT / "twiggy.db"))
+# Set DATABASE_URL (e.g. a free Neon Postgres) for durable storage; SQLite is the default.
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
 # Confirmation ids from preview_order expire after this many seconds.
 CONFIRMATION_TTL_SECONDS = int(os.getenv("CONFIRMATION_TTL_SECONDS", "300"))

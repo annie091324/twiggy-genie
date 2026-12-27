@@ -15,6 +15,7 @@ from . import auth, commerce, config
 from .agent.genie import LLM_HEALTH, run_turn
 from .agent.session import get_session
 from .db import init_db
+from .db import backend as db_backend
 from .db import tx as db_tx
 from .mcp_server import build_http_app, mcp
 
@@ -347,7 +348,7 @@ async def status():
     return {
         "ok": all(c["ok"] for c in checks.values()),
         "uptime_s": int(time.time() - _STARTED),
-        "database": {**counts, "restaurants_open": open_now},
+        "database": {"backend": db_backend(), **counts, "restaurants_open": open_now},
         "mcp": {"endpoint": "/mcp", "transport": "streamable-http", "auth": "bearer token per user",
                 "tools": [t.name for t in tools],
                 "tools_with_output_schema": sum(1 for t in tools if getattr(t, "output_schema", None)),

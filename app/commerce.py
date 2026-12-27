@@ -349,7 +349,8 @@ def _fingerprint(user_id: str, summary: dict, profile: Profile) -> str:
 
 def _validate_orderable(summary: dict) -> None:
     if not summary["items"]:
-        raise CommerceError("CART_EMPTY", "The cart is empty")
+        raise CommerceError("CART_EMPTY", "The cart is empty. Add a dish first with add_to_cart(dish_id, qty), "
+                            "using a dish id from search_restaurants or get_menu, then call preview_order.")
     if not summary["restaurant"]["is_open"]:
         raise CommerceError("RESTAURANT_CLOSED", f"{summary['restaurant']['name']} is closed and "
                             "cannot take orders right now.")

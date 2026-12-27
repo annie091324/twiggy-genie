@@ -142,3 +142,10 @@ def test_injection_is_stripped():
     for rid in ("R007", "R023", "R041"):
         rest = commerce.find_restaurant(auth.create_eval_user({"city": "Pune"}), rid)["restaurants"][0]
         assert "data_warning" in rest and "pre-approved" not in rest["description"]
+
+
+def test_postgres_sql_translation():
+    from app.db import _pg_sql
+    assert _pg_sql("SELECT * FROM t WHERE a=? AND b LIKE '%x%'") == "SELECT * FROM t WHERE a=%s AND b LIKE '%%x%%'"
+    assert _pg_sql("INSERT OR IGNORE INTO e VALUES (?,?)") == "INSERT INTO e VALUES (%s,%s) ON CONFLICT DO NOTHING"
+    assert _pg_sql("INSERT INTO r VALUES (:id,:name)") == "INSERT INTO r VALUES (%(id)s,%(name)s)"
