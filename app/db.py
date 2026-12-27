@@ -176,7 +176,8 @@ def _pg_connect() -> _PgConn:
     global _pg
     import psycopg  # only needed when DATABASE_URL is set
     if _pg is None or _pg.raw.closed or _pg.raw.broken:
-        _pg = _PgConn(psycopg.connect(config.DATABASE_URL, connect_timeout=15))
+        _pg = _PgConn(psycopg.connect(config.DATABASE_URL, connect_timeout=15,
+                                      prepare_threshold=None)  # safe behind Neon's pooler)
     return _pg
 
 

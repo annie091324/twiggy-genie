@@ -53,8 +53,14 @@ planner (see “Two brains” below).
 
 The repo has a `Dockerfile` and `render.yaml`: on Render, *New → Blueprint →* pick the repo,
 set `LLM_API_KEY` (e.g. a free Groq key), deploy. Any Docker host works the same
-(`docker build -t twiggy . && docker run -p 8000:8000 -e LLM_API_KEY=… twiggy`). The free tier's
-disk is ephemeral; the catalogue is re-seeded on boot. Users and orders reset on redeploy.
+(`docker build -t twiggy . && docker run -p 8000:8000 -e LLM_API_KEY=… twiggy`).
+
+**Durable storage (Postgres).** Set `DATABASE_URL` to any Postgres, such as a free
+[Neon](https://neon.tech) database, and users, carts, confirmations and orders survive restarts
+and redeploys. The schema is created and the catalogue seeded on first boot. Without it, the app
+uses SQLite, which on Render's free tier resets on each deploy. Both backends run the same SQL
+through a small adapter in `app/db.py`, and CI runs the full test suite and evals on both SQLite
+and a real Postgres 16. `/status` shows which backend is active.
 
 ---
 
