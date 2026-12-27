@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🧞</span> Twiggy <b>Genie</b></div>
+    <div class="who" id="who"></div>
+  </header>
+
+  <!-- Auth -->
+  <section id="auth" class="auth card">
+    <h1>Order food by just asking.</h1>
+    <p class="muted">Genie respects your diet, allergies and budget — and never orders without your “yes”.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="signup">Sign up</button>
+      <button class="tab" data-tab="login">Log in</button>
+    </div>
+    <form id="signupForm" class="form">
+      <input name="name" placeholder="Name" autocomplete="name">
+      <input name="email" type="email" placeholder="Email" required autocomplete="email">
+      <input name="password" type="password" placeholder="Password (8+ chars)" minlength="8" required autocomplete="new-password">
+      <div class="row">
+        <label>City <select name="city" id="citySel"></select></label>
+        <label>Diet
+          <select name="diet">
+            <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+          </select>
+        </label>
+        <label>Budget ₹ <input name="budget" type="number" value="500" min="50" step="50"></label>
+      </div>
+      <input name="address" placeholder="Delivery address (optional)">
+      <fieldset class="allergens" id="allergenBoxes"><legend>Allergies</legend></fieldset>
+      <button class="primary" type="submit">Create account</button>
+    </form>
+    <form id="loginForm" class="form hidden">
+      <input name="email" type="email" placeholder="Email" required autocomplete="email">
+      <input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+      <button class="primary" type="submit">Log in</button>
+    </form>
+    <p class="error" id="authError"></p>
+  </section>
+
+  <!-- App -->
+  <main id="app" class="layout hidden">
+    <section class="chat card">
+      <div class="chat-head">
+        <div>
+          <b>Genie</b> <span class="pill" id="modePill">…</span>
+        </div>
+        <div class="chat-tools">
+          <label class="toggle" title="Read replies aloud"><input type="checkbox" id="speakToggle"> 🔊</label>
+          <label class="toggle" title="Show tool calls"><input type="checkbox" id="traceToggle" checked> 🛠</label>
+        </div>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="chips" id="chips"></div>
+      <form class="composer" id="composer">
+        <button type="button" class="icon" id="micBtn" title="Speak (Chrome/Edge)">🎤</button>
+        <input id="input" placeholder="e.g. something spicy under ₹300 in 30 min, no peanuts" autocomplete="off">
+        <button class="primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h3>🛒 Cart</h3>
+        <div id="cart" class="cart muted">Empty</div>
+      </section>
+      <section class="card">
+        <h3>🛵 Orders</h3>
+        <div id="orders" class="muted">No orders yet</div>
+      </section>
+      <section class="card">
+        <h3>👤 Profile</h3>
+        <form id="profileForm" class="form compact">
+          <div class="row">
+            <label>City <select name="city" id="citySel2"></select></label>
+            <label>Diet
+              <select name="diet">
+                <option value="veg">Vegetarian</option><option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option>
+              </select>
+            </label>
+            <label>Budget ₹ <input name="budget" type="number" min="50" step="50"></label>
+          </div>
+          <input name="address" placeholder="Delivery address">
+          <fieldset class="allergens" id="allergenBoxes2"><legend>Allergies</legend></fieldset>
+          <div class="row"><button type="submit">Save</button><button type="button" id="logoutBtn" class="ghost">Log out</button></div>
+        </form>
+      </section>
+    </aside>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
