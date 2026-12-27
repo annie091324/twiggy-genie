@@ -1,5 +1,18 @@
 # Architecture
 
+How Twiggy Genie is put together and why. For what it does and how to run it, see the
+[README](README.md); for every requirement mapped to code and tests, see
+[docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md).
+
+## Contents
+
+[Layers](#layers-and-why) · [Data model](#data-model-dbpy-postgres-in-production-sqlite-locally) ·
+[Group orders](#group-orders) · [Confirmation id](#why-the-confirmation-id-lives-in-code) ·
+[Ask vs act](#ask-vs-act) · [Prompt injection](#prompt-injection) · [Order simulator](#order-simulator) ·
+[ETA](#eta) · [Observability](#observability-and-outside-agent-testing) ·
+[Trade-offs](#trade-offs-and-next-steps)
+
+
 ```
  Claude / Cursor / Inspector ──HTTP+Bearer──┐
                                             ▼
@@ -125,3 +138,5 @@ the city centre and can be set in the profile.
   A classifier would catch paraphrases.
 - Remote MCP auth is a static bearer token. The next step is OAuth 2.1 (the SDK supports
   `token_verifier` and `AuthSettings`) so Claude's custom connectors can sign in directly.
+
+Known limitations, with what would fix each: [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
