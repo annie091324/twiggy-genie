@@ -21,7 +21,7 @@ for every client.
 
 ## Contents
 
-[What it does](#what-it-does) · [Try it](#try-it) · [Feature status](#feature-status) ·
+[What it does](#what-it-does) · [Try it](#try-it) · [Test logins](#test-logins) · [Feature status](#feature-status) ·
 [How it is built](#how-it-is-built) · [Run it](#run-it) · [Connect an MCP client](#connect-an-mcp-client) ·
 [Safety guarantees](#safety-guarantees) · [How Genie decides](#how-genie-decides) · [Evals](#evals) ·
 [Tests](#tests) · [Screenshots](#screenshots) · [Limitations](#limitations-and-next-steps) ·
@@ -69,6 +69,17 @@ REST API and for Genie. Real accounts sign up in the app or with `POST /api/auth
 
 > The free Render instance sleeps after 15 minutes idle; a GitHub Action pings it every 5 minutes. If the
 > first request is slow, it's waking up.
+
+## Test logins
+
+No password is needed to try it:
+
+| Way in | How |
+|---|---|
+| **Demo personas** (web app) | Click one on the landing page. Each creates a fresh test user with a preset diet, allergies, city and budget, and signs you in |
+| **Test token** (API and MCP) | `POST /api/eval/token` with a profile, as above. The token is the bearer token for `/mcp`, the REST API and Genie |
+| **Your own account** | *Sign up* in the web app with any email and a password of 8+ characters. No email is sent |
+| **MCP token for your account** | Signed in, open **🔌 Connect an MCP client** in the side panel and click *Create MCP token* |
 
 ## Feature status
 
@@ -287,6 +298,23 @@ uses its offline planner. The full list, with what would fix each one:
 
 Next: OAuth so hosted assistants can connect in one click; a clean LLM eval of all 40 intents on one model
 (needs a paid tier, under $1); more everyday phrasings in the evals.
+
+## AI usage log
+
+This project was built with an AI coding assistant, **Claude Code (Anthropic)**, working in my
+repository under my direction. In practice:
+
+- **What the assistant did:** wrote most of the code, tests, eval scripts and documentation; ran the
+  tests, evals and browser checks; reviewed other public submissions' READMEs to suggest structure.
+- **What I did:** set the direction and made the decisions: Python/FastAPI with the official MCP SDK,
+  Groq for the LLM, Render and Neon for hosting, which features to add (group orders, weather, safe
+  retries, the MCP token panel) and which to skip; created the GitHub repo, Render service and Neon
+  database; reviewed the results and screenshots.
+- **AI inside the product:** Genie uses Groq's `openai/gpt-oss-120b` for tool calling. The eval runs used
+  `gpt-oss-120b`, `gpt-oss-20b` and `qwen/qwen3.8-27b` on Groq's free tier; costs are in `evals/`.
+- **How it was checked:** every safety rule is covered by automated tests (71, in CI on SQLite and
+  Postgres), evaluated against the 40 sample intents, and exercised by an outside LLM using only the MCP
+  tools. Failures that changed the code are listed in the [evaluation report](docs/EVALUATION_REPORT.md).
 
 ## Documents
 
