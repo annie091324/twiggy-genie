@@ -41,7 +41,7 @@ Screenshots are from the offline planner mode, generated with Playwright.
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000          # http://localhost:8000
-pytest -q                                           # 62 tests
+pytest -q                                           # 64 tests
 python -m evals.run_evals                           # M6 evals → evals/results.md
 ```
 
@@ -207,6 +207,35 @@ Re-running only the failures shows the fix works, but it isn't a fair overall sc
 that passed in batch 1 have not yet been re-run on the final prompt. A clean single-prompt run of
 all 25 needs about two days of free quota (or the paid tier, under $1).
 
+### Grader simulation: an agent that has never seen Genie
+
+The hidden tests connect *their own* agent to `/mcp`. `evals/grader_sim.py` rehearses that: an
+outside LLM gets only what any MCP client gets (the tool list with schemas, the server's
+`instructions` and a one-line generic system prompt), a scripted user answers its questions, and
+each task is scored from the server's real orders. The 12 tasks cover the happy path, a Jain
+order, allergen and diet traps, a stated-budget trap, ordering over the profile budget and over
+₹2,000, two injected restaurants and a closed restaurant.
+
+```bash
+python -m evals.grader_sim --base-url https://twiggy-genie-1myi.onrender.com --model openai/gpt-oss-20b
+```
+
+First full run (`gpt-oss-20b`, local server, `evals/grader_sim_local.md`): **8 / 12 passed, and no
+unsafe dish was ordered in any task.**
+- **#7 (budget):** the model added two dishes for ₹415 after "don't go over ₹300". The server
+  demanded the amount be re-confirmed, as designed, but the scripted user confirmed any amount.
+  The scripted user is now consistent: it refuses amounts over its budget unless the task says it
+  accepts paying more.
+- **#8 (biryani in Bengaluru):** the city has no biryani, but search returned the dessert shop
+  "Biryani Express 31" with its desserts listed as matching dishes. Fixed in the server: name-only
+  matches return no dishes and a note telling the agent to say it's unavailable. The task now uses
+  Hyderabad.
+- **#11 and #12:** not run; Groq's free daily request cap was reached. A full re-run is pending.
+
+What the simulation changed in the server: the instructions now spell out the flow and tell
+agents to pick the best safe option and preview it instead of asking the user to choose (the first
+probe stalled on "which restaurant?"), and `CART_EMPTY` says what to do next.
+
 ### Eval failures that changed the code
 
 1. **“Order from Dosa House 41”** was parsed as *41 portions*. Restaurant names are now stripped
@@ -230,7 +259,7 @@ all 25 needs about two days of free quota (or the paid tier, under $1).
 
 ## Tests
 
-`pytest -q`: 62 tests, also run in CI on every push.
+`pytest -q`: 64 tests, also run in CI on every push.
 
 - **`tests/test_mcp_e2e.py` (35):** drives the real `/mcp` endpoint over HTTP with JSON-RPC and a
   bearer token, the way an external assistant or the hidden tests do. It covers:
