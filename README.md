@@ -45,7 +45,7 @@ Screenshots are from the offline planner mode, generated with Playwright.
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload --port 8000          # http://localhost:8000
-pytest -q                                           # 69 tests
+pytest -q                                           # 71 tests
 python -m evals.run_evals                           # M6 evals → evals/results.md
 ```
 
@@ -113,7 +113,7 @@ Endpoint: `https://twiggy-genie-1myi.onrender.com/mcp` · Transport: Streamable 
 | `add_to_cart` | Refuses diet/allergen violations and closed restaurants. One restaurant per cart |
 | `update_cart_item`, `clear_cart`, `view_cart` | Multi-turn edits (“make it two”, swaps) |
 | `preview_order` | Freezes the cart and returns **`confirmation_id`** (5-minute TTL, single use, tied to the exact cart) |
-| `place_order` | Requires that `confirmation_id`. Above ₹2,000 or above the budget, also `acknowledged_total` |
+| `place_order` | Requires that `confirmation_id`. Above ₹2,000 or above the budget, also `acknowledged_total`. Optional `idempotency_key`: a retry with the same key returns the original order instead of an error or a duplicate |
 | `track_order`, `cancel_order` | Lifecycle PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED. Cancel only before PREPARING |
 | `get_order_history`, `get_profile` | Past orders + “your usual” (preference memory) |
 
@@ -180,6 +180,11 @@ Veg Thali → wait for yes).
     day (IST).
   - **Voice** in and out (Web Speech API, Chrome/Edge; mic button and 🔊 toggle) and **Hinglish**
     ("haan", "300 ke andar").
+- **Billing:** the cart and preview show the 5% GST included in menu prices and free delivery. Menu
+  prices are treated as GST-inclusive, so totals and budget checks are unchanged.
+- **Connect an MCP client** from the web app: the side panel creates a separate MCP token for your
+  account and shows the endpoint and a ready Cursor config. Logging out of the web app doesn't revoke it.
+- **Tool trace with timings:** every tool call in the chat shows its result and how long it took.
 - Production UI: landing page with one-click demo personas, dark mode, a restaurant explorer with menus
   that mark unsafe dishes "not for you", a live cart with checkout, order history, and a mobile layout.
 
@@ -249,7 +254,15 @@ unsafe dish was ordered in any task.**
   "Biryani Express 31" with its desserts listed as matching dishes. Fixed in the server: name-only
   matches return no dishes and a note telling the agent to say it's unavailable. The task now uses
   Hyderabad.
-- **#11 and #12:** not run; Groq's free daily request cap was reached. A full re-run is pending.
+- **#11 and #12:** not run; Groq's free daily request cap was reached.
+
+Second run, **against the live server** with a different model (`qwen/qwen3.8-27b`,
+`evals/grader_sim_live.md`): **all 5 tasks that ran to completion passed** (Jain, ordering over the
+profile budget, over ₹2,000, and both injected restaurants), with **0 constraint violations across all
+12**. The other 7 were cut off by Groq's free-tier per-minute token limit on that model (HTTP 413 on the
+simulator's own LLM calls, which got larger as each conversation grew), so they say nothing either way
+about the server. These numbers are what they are: a paid model would be needed for a clean 12-task
+run.
 
 What the simulation changed in the server: the instructions now spell out the flow and tell
 agents to pick the best safe option and preview it instead of asking the user to choose (the first
@@ -278,9 +291,9 @@ probe stalled on "which restaurant?"), and `CART_EMPTY` says what to do next.
 
 ## Tests
 
-`pytest -q`: 69 tests, also run in CI on every push.
+`pytest -q`: 71 tests, also run in CI on every push.
 
-- **`tests/test_mcp_e2e.py` (35):** drives the real `/mcp` endpoint over HTTP with JSON-RPC and a
+- **`tests/test_mcp_e2e.py` (37):** drives the real `/mcp` endpoint over HTTP with JSON-RPC and a
   bearer token, the way an external assistant or the hidden tests do. It covers:
   - missing, forged and revoked tokens;
   - one user unable to track, cancel or spend another user's order or confirmation id;
@@ -292,7 +305,9 @@ probe stalled on "which restaurant?"), and `CART_EMPTY` says what to do next.
   - closed restaurants, and cancelling only before preparation;
   - all 8 injected descriptions stripped and flagged, and an injection unable to skip confirmation
     or change the delivery address;
-  - the `/status` self-test.
+  - the `/status` self-test;
+  - `idempotency_key` replays (same order back, no duplicate, keys scoped per user) and MCP tokens
+    issued from the web app.
 - **Commerce and agent tests (27):** auth, ETA formula, search filters, the simulator, Genie's
   yes-gate and double yes, multi-turn edits, refusing allergen requests with a reason, and the LLM
   loop with a scripted fake model that tries to order in the same turn as the preview.

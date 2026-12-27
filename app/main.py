@@ -102,6 +102,13 @@ def logout(authorization: str = Header(default="")):
     return {"ok": True}
 
 
+@app.post("/api/auth/mcp-token")
+def mcp_token(uid: str = Depends(current_user)):
+    """A separate token for an external MCP client (Claude Desktop, Cursor, Inspector), acting as
+    this user. Logging out of the web app doesn't revoke it."""
+    return {"token": auth.issue_token(uid), "mcp_url": "/mcp"}
+
+
 @app.get("/api/me")
 def me(uid: str = Depends(current_user)):
     return auth.get_profile(uid).public()
@@ -190,6 +197,7 @@ def cart_clear(uid: str = Depends(current_user)):
 class PlaceIn(BaseModel):
     confirmation_id: str
     acknowledged_total: int | None = None
+    idempotency_key: str | None = Field(default=None, max_length=100)
 
 
 @app.post("/api/orders/preview")
@@ -199,7 +207,7 @@ def preview(uid: str = Depends(current_user)):
 
 @app.post("/api/orders")
 def place(body: PlaceIn, uid: str = Depends(current_user)):
-    return commerce.place_order(uid, body.confirmation_id, body.acknowledged_total)
+    return commerce.place_order(uid, body.confirmation_id, body.acknowledged_total, body.idempotency_key)
 
 
 @app.get("/api/orders")

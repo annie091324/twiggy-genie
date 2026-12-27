@@ -135,6 +135,8 @@ class Cart(_M):
     subtotal: int
     delivery_fee: int
     total: int
+    gst_included: int = 0
+    billing_note: str | None = None
     eta_minutes: int | None
     budget: int | None = None
     warnings: list[str]
@@ -156,6 +158,7 @@ class PlacedOrder(_M):
     items: list[CartItem]
     eta_minutes: int
     delivery_address: str
+    idempotent_replay: bool = False
 
 
 class TimelineEvent(_M):
@@ -339,11 +342,15 @@ def place_order(
     confirmation_id: Annotated[str, Field(description="From preview_order, after the user said yes")],
     acknowledged_total: Annotated[int | None, Field(description="Required when the preview says "
                                   "requires_amount_acknowledgement: the exact total the user re-confirmed")] = None,
+    idempotency_key: Annotated[str | None, Field(
+        description="Optional, recommended: a unique string per order attempt. Retrying with the same key "
+                    "(e.g. after a timeout) returns the original order instead of an error or a duplicate.",
+        max_length=100)] = None,
 ) -> PlacedOrder:
     """Place the previewed order. Fails without a valid, unexpired, unused confirmation_id
-    for the unchanged cart."""
+    for the unchanged cart. Safe to retry with the same idempotency_key."""
     return PlacedOrder.model_validate(_run(commerce.place_order, _user(ctx), confirmation_id,
-                                           acknowledged_total))
+                                           acknowledged_total, idempotency_key))
 
 
 @mcp.tool()

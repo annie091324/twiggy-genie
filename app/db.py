@@ -100,6 +100,13 @@ CREATE TABLE IF NOT EXISTS orders (
     cancelled_at  REAL
 );
 CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id);
+CREATE TABLE IF NOT EXISTS order_idempotency (
+    user_id   TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    key       TEXT NOT NULL,
+    order_id  TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    created_at REAL NOT NULL,
+    PRIMARY KEY (user_id, key)
+);
 CREATE TABLE IF NOT EXISTS group_orders (
     code          TEXT PRIMARY KEY,
     host_user_id  TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

@@ -128,8 +128,8 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
 .step.done { background: linear-gradient(90deg, var(--brand), var(--brand2)); }
 .step-labels { display: grid; grid-template-columns: repeat(5, 1fr); font-size: 10px; color: var(--muted); gap: 4px; }
 .order.cancelled .step.done { background: var(--muted); }
-#profileBox summary { cursor: pointer; list-style: none; } #profileBox summary::-webkit-details-marker { display: none; }
-#profileBox[open] summary { margin-bottom: 8px; }
+#mcpBox summary, #profileBox summary { cursor: pointer; list-style: none; } #mcpBox summary::-webkit-details-marker, #profileBox summary::-webkit-details-marker { display: none; }
+#mcpBox[open] summary, #profileBox[open] summary { margin-bottom: 8px; }
 
 /* ---------- explore ---------- */
 .explore-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -177,3 +177,6 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid color-mix(i
   .landing { padding: 22px 14px 40px; } .hero-stats { grid-template-columns: repeat(2, 1fr); } .features { grid-template-columns: 1fr; }
   .layout { padding: 12px; } .msg { max-width: 92%; } .filters input { width: 100%; }
 }
+.snippet { background: var(--tool); border-radius: 10px; padding: 10px; font: 11.5px ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0 8px; }
+.trace .ms { color: var(--muted); font-weight: 400; }
+.cart .bill { font-size: 12px; color: var(--muted); }

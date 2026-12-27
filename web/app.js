@@ -188,6 +188,7 @@ async function send(text) {
       else if (ev.type === "tool_result" && lastTrace) {
         const s = lastTrace.querySelector(".pending");
         s.className = ev.ok ? "ok" : "bad"; s.textContent = (ev.ok ? "✓ " : (ev.blocked ? "⛔ " : "✗ ")) + ev.summary;
+        if (ev.ms != null) s.insertAdjacentHTML("afterend", ` <span class="ms">${ev.ms} ms</span>`);
       } else if (ev.type === "text") {
         dropTyping();
         if (!bubble) bubble = addMsg("genie", "");
@@ -212,6 +213,7 @@ function renderCart(c) {
   el.innerHTML = `<div class="rest">${esc(c.restaurant.name)}</div>` + c.items.map((i) =>
     `<div class="line"><span>${dietDot(i.veg_type)} ${i.qty}× ${esc(i.name)}</span><span>₹${i.line_total}</span></div>`).join("") +
     `<div class="tot"><span>Total</span><span>₹${c.total}</span></div>` +
+    (c.billing_note ? `<div class="bill">${esc(c.billing_note)}</div>` : "") +
     (c.eta_minutes ? `<div class="muted small">Arrives in about ${c.eta_minutes} min</div>` : "") +
     (c.warnings || []).map((w) => `<div class="warn">⚠️ ${esc(w)}</div>`).join("") +
     `<div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="primary sm" id="cartCheckout">Checkout with Genie</button>` +
@@ -430,6 +432,18 @@ $("#micBtn").onclick = () => {
   r.onend = () => $("#micBtn").classList.remove("mic-on");
   r.start();
 };
+
+// ---------- MCP client connection ----------
+$("#mcpTokenBtn").onclick = async () => {
+  const r = await api("/api/auth/mcp-token", { method: "POST" });
+  const url = `${location.origin}${r.mcp_url}`;
+  $("#mcpEndpoint").value = url; $("#mcpToken").value = r.token;
+  $("#mcpSnippet").textContent = JSON.stringify({ mcpServers: { twiggy: { url, headers: { Authorization: `Bearer ${r.token}` } } } }, null, 2);
+  $("#mcpOut").classList.remove("hidden"); $("#mcpTokenBtn").textContent = "Create another token";
+};
+const copyText = async (t) => { try { await navigator.clipboard.writeText(t); toast("Copied"); } catch { toast("Copy failed: select and copy it manually"); } };
+document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => copyText($("#" + b.dataset.copy).value));
+$("#mcpSnippetCopy").onclick = () => copyText($("#mcpSnippet").textContent);
 
 // ---------- boot ----------
 async function boot() {

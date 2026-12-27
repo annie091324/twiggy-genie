@@ -2,7 +2,7 @@
 
 run_turn() is an async generator of UI events:
   {"type": "tool_call", "name", "args"}        a tool is about to run
-  {"type": "tool_result", "name", "ok", "summary"}
+  {"type": "tool_result", "name", "ok", "summary", "ms"}
   {"type": "text", "delta"}                    streamed reply text
   {"type": "cart", "cart"}                     cart panel refresh
   {"type": "order", "order_id"}                an order was placed (UI starts tracking)
@@ -100,6 +100,7 @@ class ToolBelt:
                                 "summary": str(e)[:200], "blocked": True})
             raise ToolFailed({"ok": False, "error": "GATE", "message": str(e)})
         self.events.append({"type": "tool_call", "name": name, "args": args})
+        t0 = time.perf_counter()
         token = CURRENT_USER.set(self.s.user_id)
         try:
             res = await mcp.call_tool(name, args)
@@ -117,14 +118,16 @@ class ToolBelt:
             payload = {"ok": False, "error": code if is_code else "ERROR",
                        "message": rest if is_code else msg}
             self.events.append({"type": "tool_result", "name": name, "ok": False,
-                                "summary": _summarise(name, payload)})
+                                "summary": _summarise(name, payload),
+                                "ms": round((time.perf_counter() - t0) * 1000)})
             raise ToolFailed(payload)
         finally:
             CURRENT_USER.reset(token)
         data = gate_after(self.s, name, args, data)
         self.called_ok.append(name)
         self.events.append({"type": "tool_result", "name": name, "ok": True,
-                            "summary": _summarise(name, data)})
+                            "summary": _summarise(name, data),
+                            "ms": round((time.perf_counter() - t0) * 1000)})
         if name in ("add_to_cart", "update_cart_item", "clear_cart", "view_cart", "preview_order"):
             self.events.append({"type": "cart", "cart": data})
         if name == "place_order":

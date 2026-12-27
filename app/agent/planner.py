@@ -24,7 +24,10 @@ class ToolFailed(Exception):
 def _fmt_preview(p: dict) -> str:
     lines = [f"{i['qty']}× {i['name']} — ₹{i['line_total']}" for i in p["items"]]
     msg = (f"Here's your order from **{p['restaurant']['name']}**:\n- " + "\n- ".join(lines) +
-           f"\n\n**Total ₹{p['total']}** · arrives in about {p['eta_minutes']} min · "
+           f"\n\n**Total ₹{p['total']}**" +
+           (f" (incl. ₹{p['gst_included']} GST{', free delivery' if not p.get('delivery_fee') else ''})"
+            if p.get("gst_included") else "") +
+           f" · arrives in about {p['eta_minutes']} min · "
            f"to {p.get('delivery_address', 'your saved address')}.")
     warn = [w for w in p.get("warnings", []) if not w.startswith("BLOCKED")]
     if warn:

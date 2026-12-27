@@ -306,3 +306,29 @@ def test_search_does_not_pass_off_name_only_matches_as_dishes(mcp):
     assert r["restaurants"] and all(h["matched_on"] == "dish or cuisine" for h in r["restaurants"])
     assert all("dosa" in d["name"].lower() or "south indian" in h["cuisine"].lower()
                for h in r["restaurants"] for d in h["matching_dishes"])
+
+
+def test_place_order_idempotency_key_returns_original_order(client, make_user):
+    h, _ = make_user(diet="veg", city="Bengaluru", budget=2000)
+    assert client.post("/api/cart/items", headers=h, json={"dish_id": "D0001", "qty": 1}).status_code == 200
+    p = client.post("/api/orders/preview", headers=h).json()
+    assert p["gst_included"] == round(p["subtotal"] * 5 / 105) and "GST" in p["billing_note"]
+    body = {"confirmation_id": p["confirmation_id"], "idempotency_key": "retry-123"}
+    first = client.post("/api/orders", headers=h, json=body).json()
+    again = client.post("/api/orders", headers=h, json=body).json()      # e.g. a retry after a timeout
+    assert again["order_id"] == first["order_id"] and again["idempotent_replay"] is True
+    assert len(client.get("/api/orders", headers=h).json()["orders"]) == 1
+    # without the key, reusing the confirmation id is still refused
+    r = client.post("/api/orders", headers=h, json={"confirmation_id": p["confirmation_id"]})
+    assert r.status_code in (400, 409) and "CONFIRMATION_USED" in r.text
+    # keys are per user: another user's key can't reveal this order
+    h2, _ = make_user(diet="veg", city="Bengaluru")
+    r = client.post("/api/orders", headers=h2, json=body)
+    assert 400 <= r.status_code < 500 and first["order_id"] not in r.text
+
+
+def test_mcp_token_endpoint_issues_a_working_bearer(client, make_user):
+    h, _ = make_user(diet="veg", city="Bengaluru")
+    tok = client.post("/api/auth/mcp-token", headers=h).json()["token"]
+    me = client.get("/api/me", headers={"Authorization": f"Bearer {tok}"})
+    assert me.status_code == 200 and me.json()["diet"] == "veg"

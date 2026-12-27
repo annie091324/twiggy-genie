@@ -278,6 +278,11 @@ def _cart_summary(con, user_id: str, profile: Profile) -> dict:
         "restaurant": {"id": rest["id"], "name": rest["name"], "is_open": bool(rest["is_open"])},
         "items": items, "item_count": sum(i["qty"] for i in items), "subtotal": subtotal,
         "delivery_fee": fee, "total": total,
+        # Menu prices are GST-inclusive (5% on restaurant food), so the total doesn't change; the
+        # breakdown is shown for transparency. Delivery is free (DELIVERY_FEE defaults to 0).
+        "gst_included": round(subtotal * 5 / 105),
+        "billing_note": (f"Includes ₹{round(subtotal * 5 / 105)} GST (5%)" +
+                         (" · free delivery" if fee == 0 else f" · delivery ₹{fee}")),
         "eta_minutes": max(i["prep_minutes"] for i in items) + travel,
         "budget": profile.budget, "warnings": warnings,
     }
@@ -415,10 +420,22 @@ def preview_order(user_id: str) -> dict:
             "requires_amount_acknowledgement": needs_ack, "instruction": instruction}
 
 
-def place_order(user_id: str, confirmation_id: str, acknowledged_total: int | None = None) -> dict:
+def place_order(user_id: str, confirmation_id: str, acknowledged_total: int | None = None,
+                idempotency_key: str | None = None) -> dict:
     profile = get_profile(user_id)
     now = time.time()
+    key = (idempotency_key or "").strip()[:100] or None
     with tx() as con:
+        if key:
+            # A retry (e.g. after a client timeout) with the same key returns the original order
+            # instead of failing on the already-used confirmation id or creating a duplicate.
+            prev = con.execute("SELECT order_id FROM order_idempotency WHERE user_id=? AND key=?",
+                               (user_id, key)).fetchone()
+            if prev:
+                order = con.execute("SELECT * FROM orders WHERE id=?", (prev["order_id"],)).fetchone()
+                out = _order_public(con, order, _advance(con, order))
+                out.update({"idempotent_replay": True, "delivery_address": order["address"]})
+                return out
         conf = con.execute("SELECT * FROM confirmations WHERE id=? AND user_id=?",
                            ((confirmation_id or "").strip(), user_id)).fetchone()
         if not conf:
@@ -454,6 +471,9 @@ def place_order(user_id: str, confirmation_id: str, acknowledged_total: int | No
         con.execute("INSERT INTO order_events VALUES (?,?,?)", (oid, "PLACED", now))
         con.execute("UPDATE confirmations SET used_at=? WHERE id=?", (now, conf["id"]))
         con.execute("DELETE FROM cart_items WHERE user_id=?", (user_id,))
+        if key:
+            con.execute("INSERT INTO order_idempotency (user_id, key, order_id, created_at) VALUES (?,?,?,?)",
+                        (user_id, key, oid, now))
     return {"ok": True, "order_id": oid, "status": "PLACED", "total": summary["total"],
             "restaurant": summary["restaurant"], "items": items,
             "eta_minutes": summary["eta_minutes"], "delivery_address": profile.address}

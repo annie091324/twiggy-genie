@@ -152,6 +152,21 @@
         <div id="orders" class="muted">No orders yet</div>
       </section>
       <section class="card">
+        <details id="mcpBox">
+          <summary><h3 style="display:inline">🔌 Connect an MCP client</h3></summary>
+          <p class="muted small">Use Twiggy from Claude Desktop, Cursor or MCP Inspector as <b>you</b>: same profile, same guardrails.</p>
+          <button class="primary sm" id="mcpTokenBtn" type="button">Create MCP token</button>
+          <div id="mcpOut" class="hidden">
+            <label class="lbl">Endpoint<div class="share"><input readonly id="mcpEndpoint"><button class="sm" type="button" data-copy="mcpEndpoint">Copy</button></div></label>
+            <label class="lbl">Bearer token<div class="share"><input readonly id="mcpToken"><button class="sm" type="button" data-copy="mcpToken">Copy</button></div></label>
+            <label class="lbl">Cursor (~/.cursor/mcp.json)</label>
+            <pre class="snippet" id="mcpSnippet"></pre>
+            <button class="sm" type="button" id="mcpSnippetCopy">Copy config</button>
+            <p class="muted small">Keep the token private: anyone with it can order as you.</p>
+          </div>
+        </details>
+      </section>
+      <section class="card">
         <details id="profileBox">
           <summary><h3 style="display:inline">👤 Profile</h3></summary>
           <form id="profileForm" class="form compact">

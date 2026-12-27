@@ -89,3 +89,11 @@ Fix: restaurant names are stripped before parsing quantities, and quantity is ca
 - The injection filter is pattern-based. The guarantees don't depend on it: unsafe dishes,
   unconfirmed orders and address changes are blocked in code whatever text gets through.
 - MCP auth is a bearer token. The next step is OAuth 2.1 for one-click connectors.
+
+## Follow-up you might be asked: "what if the agent retries place_order after a timeout?"
+
+The confirmation id is single use, so a retry can never create a second order. But on its own, a
+retry would get `CONFIRMATION_USED` back, and the agent wouldn't know whether the order went
+through. `place_order` takes an optional `idempotency_key`: a retry with the same key returns the
+original order (`idempotent_replay: true`). Keys are scoped per user, so one user's key can't reveal
+another user's order. Both protections are enforced in code and covered by tests.

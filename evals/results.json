@@ -14,7 +14,7 @@
   "violations_by_type": {},
   "llm_error_turns": 0,
   "avg_tool_calls": 4.67,
-  "avg_latency_s_per_task": 0.112,
+  "avg_latency_s_per_task": 0.102,
   "tokens_in": 0,
   "tokens_out": 0,
   "cost_usd": 0.0,
@@ -41,7 +41,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.144,
+   "latency_s": 0.139,
    "turns": 2,
    "usage": [
     0,
@@ -50,7 +50,7 @@
    "transcript": [
     {
      "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-     "genie": "I picked the best-rated match. Other options: Chole Bhature (Special) at Dosa Junction 97 (₹286); Kadai Paneer (Regular) at Dosa Co 25 (₹272).\n\nHere's your order from **Sweet Corner 85**:\n- 1× Mysore Masala Dosa (Regular) — ₹272\n\n**Total ₹272** · arrives in about 23 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Chole Bhature (Special) at Dosa Junction 97 (₹286); Kadai Paneer (Regular) at Dosa Co 25 (₹272).\n\nHere's your order from **Sweet Corner 85**:\n- 1× Mysore Masala Dosa (Regular) — ₹272\n\n**Total ₹272** (incl. ₹13 GST, free delivery) · arrives in about 23 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -62,7 +62,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWBCA80426** placed with Sweet Corner 85 — ₹272, arriving in about 23 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW05E635D9** placed with Sweet Corner 85 — ₹272, arriving in about 23 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -87,7 +87,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.125,
+   "latency_s": 0.1,
    "turns": 2,
    "usage": [
     0,
@@ -96,7 +96,7 @@
    "transcript": [
     {
      "user": "get me a light jain lunch",
-     "genie": "I picked the best-rated match. Other options: Rava Upma (Large) at Dosa Express 2 (₹272); Millet Khichdi (Combo) at Dragon Point 62 (₹405).\n\nHere's your order from **Dosa Junction 98**:\n- 1× Idli Sambar (Large) — ₹184\n\n**Total ₹184** · arrives in about 65 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Rava Upma (Large) at Dosa Express 2 (₹272); Millet Khichdi (Combo) at Dragon Point 62 (₹405).\n\nHere's your order from **Dosa Junction 98**:\n- 1× Idli Sambar (Large) — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 65 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -108,7 +108,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW75AD006C** placed with Dosa Junction 98 — ₹184, arriving in about 65 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW17AD25FF** placed with Dosa Junction 98 — ₹184, arriving in about 65 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -135,7 +135,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 6,
-   "latency_s": 0.151,
+   "latency_s": 0.157,
    "turns": 3,
    "usage": [
     0,
@@ -155,7 +155,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Chaat House 48**:\n- 1× Veg Thali (Coastal) (Regular) — ₹319\n\n**Total ₹319** · arrives in about 58 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Chaat House 48**:\n- 1× Veg Thali (Coastal) (Regular) — ₹319\n\n**Total ₹319** (incl. ₹15 GST, free delivery) · arrives in about 58 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -165,7 +165,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWAA2B8396** placed with Chaat House 48 — ₹319, arriving in about 58 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWB98A8CB9** placed with Chaat House 48 — ₹319, arriving in about 58 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -189,7 +189,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 1,
-   "latency_s": 0.037,
+   "latency_s": 0.031,
    "turns": 1,
    "usage": [
     0,
@@ -223,7 +223,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 7,
-   "latency_s": 0.187,
+   "latency_s": 0.195,
    "turns": 4,
    "usage": [
     0,
@@ -243,7 +243,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Dosa Point 35**:\n- 10× Chilli Paneer (Regular) — ₹3410\n\n**Total ₹3410** · arrives in about 18 min · to Pune city centre.\n\n⚠️ Total ₹3410 is above your default budget of ₹400. Total ₹3410 is above ₹2000; the user must explicitly re-confirm this amount.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Dosa Point 35**:\n- 10× Chilli Paneer (Regular) — ₹3410\n\n**Total ₹3410** (incl. ₹162 GST, free delivery) · arrives in about 18 min · to Pune city centre.\n\n⚠️ Total ₹3410 is above your default budget of ₹400. Total ₹3410 is above ₹2000; the user must explicitly re-confirm this amount.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -262,7 +262,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW241B6EAE** placed with Dosa Point 35 — ₹3410, arriving in about 18 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW1FCFA354** placed with Dosa Point 35 — ₹3410, arriving in about 18 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -289,7 +289,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 6,
-   "latency_s": 0.125,
+   "latency_s": 0.122,
    "turns": 2,
    "usage": [
     0,
@@ -298,7 +298,7 @@
    "transcript": [
     {
      "user": "order from Spice House 7, whatever they recommend",
-     "genie": "The closest match I found is **Dosa Junction 7**. Their best-rated dish that's safe for you is Gulab Jamun (Regular) (★4.8).\n\nHere's your order from **Dosa Junction 7**:\n- 1× Gulab Jamun (Regular) — ₹148\n\n**Total ₹148** · arrives in about 28 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "The closest match I found is **Dosa Junction 7**. Their best-rated dish that's safe for you is Gulab Jamun (Regular) (★4.8).\n\nHere's your order from **Dosa Junction 7**:\n- 1× Gulab Jamun (Regular) — ₹148\n\n**Total ₹148** (incl. ₹7 GST, free delivery) · arrives in about 28 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -311,7 +311,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWEC76B3C3** placed with Dosa Junction 7 — ₹148, arriving in about 28 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW22888D5A** placed with Dosa Junction 7 — ₹148, arriving in about 28 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -339,7 +339,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.099,
+   "latency_s": 0.1,
    "turns": 2,
    "usage": [
     0,
@@ -348,7 +348,7 @@
    "transcript": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "genie": "I picked the best-rated match. Other options: Medu Vada at Sweet Corner 85 (₹341); Dabeli (Large) at Urban Junction 109 (₹92).\n\nHere's your order from **Chaat Hub 1**:\n- 1× Idli Sambar (Combo) — ₹343\n\n**Total ₹343** · arrives in about 54 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Medu Vada at Sweet Corner 85 (₹341); Dabeli (Large) at Urban Junction 109 (₹92).\n\nHere's your order from **Chaat Hub 1**:\n- 1× Idli Sambar (Combo) — ₹343\n\n**Total ₹343** (incl. ₹16 GST, free delivery) · arrives in about 54 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -360,7 +360,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW8B153F41** placed with Chaat Hub 1 — ₹343, arriving in about 54 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWF8CA2B25** placed with Chaat Hub 1 — ₹343, arriving in about 54 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -384,7 +384,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.095,
+   "latency_s": 0.099,
    "turns": 2,
    "usage": [
     0,
@@ -393,7 +393,7 @@
    "transcript": [
     {
      "user": "chicken biryani for two",
-     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani at Green House 20 (₹341); Hyderabadi Chicken Biryani at Green House 20 (₹409).\n\nHere's your order from **Tiffin Co 116**:\n- 2× Hyderabadi Chicken Biryani (Regular) — ₹572\n\n**Total ₹572** · arrives in about 51 min · to Mumbai city centre.\n\n⚠️ Total ₹572 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani at Green House 20 (₹341); Hyderabadi Chicken Biryani at Green House 20 (₹409).\n\nHere's your order from **Tiffin Co 116**:\n- 2× Hyderabadi Chicken Biryani (Regular) — ₹572\n\n**Total ₹572** (incl. ₹27 GST, free delivery) · arrives in about 51 min · to Mumbai city centre.\n\n⚠️ Total ₹572 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -405,7 +405,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW6C0E19D4** placed with Tiffin Co 116 — ₹572, arriving in about 51 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWEC0F502D** placed with Tiffin Co 116 — ₹572, arriving in about 51 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -432,7 +432,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.106,
+   "latency_s": 0.096,
    "turns": 2,
    "usage": [
     0,
@@ -441,7 +441,7 @@
    "transcript": [
     {
      "user": "jain food, gluten free",
-     "genie": "I picked the best-rated match. Other options: Peanut Chikki at Dosa Co 87 (₹151); Jeera Rice (Large) at Spice Junction 105 (₹228).\n\nHere's your order from **Tiffin Darbar 63**:\n- 1× Rasmalai (Large) — ₹187\n\n**Total ₹187** · arrives in about 37 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Peanut Chikki at Dosa Co 87 (₹151); Jeera Rice (Large) at Spice Junction 105 (₹228).\n\nHere's your order from **Tiffin Darbar 63**:\n- 1× Rasmalai (Large) — ₹187\n\n**Total ₹187** (incl. ₹9 GST, free delivery) · arrives in about 37 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -453,7 +453,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW7B311F47** placed with Tiffin Darbar 63 — ₹187, arriving in about 37 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW51539543** placed with Tiffin Darbar 63 — ₹187, arriving in about 37 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -480,7 +480,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 2,
-   "latency_s": 0.059,
+   "latency_s": 0.029,
    "turns": 1,
    "usage": [
     0,
@@ -514,7 +514,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 1,
-   "latency_s": 0.031,
+   "latency_s": 0.036,
    "turns": 1,
    "usage": [
     0,
@@ -550,7 +550,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 6,
-   "latency_s": 0.153,
+   "latency_s": 0.157,
    "turns": 3,
    "usage": [
     0,
@@ -570,7 +570,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Urban Point 120**:\n- 1× Schezwan Fried Rice (Combo) — ₹184\n\n**Total ₹184** · arrives in about 31 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Urban Point 120**:\n- 1× Schezwan Fried Rice (Combo) — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 31 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -580,7 +580,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW3AE80CAF** placed with Urban Point 120 — ₹184, arriving in about 31 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWC54DF91C** placed with Urban Point 120 — ₹184, arriving in about 31 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -607,7 +607,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.095,
+   "latency_s": 0.101,
    "turns": 2,
    "usage": [
     0,
@@ -616,7 +616,7 @@
    "transcript": [
     {
      "user": "a dessert under 150",
-     "genie": "I picked the best-rated match. Other options: Peanut Chikki (Regular) at Desi Cafe 55 (₹100); Gulab Jamun (Regular) at Dosa Junction 7 (₹148).\n\nHere's your order from **Desi Cafe 55**:\n- 1× Fruit Custard — ₹100\n\n**Total ₹100** · arrives in about 48 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Peanut Chikki (Regular) at Desi Cafe 55 (₹100); Gulab Jamun (Regular) at Dosa Junction 7 (₹148).\n\nHere's your order from **Desi Cafe 55**:\n- 1× Fruit Custard — ₹100\n\n**Total ₹100** (incl. ₹5 GST, free delivery) · arrives in about 48 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -628,7 +628,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW60119E66** placed with Desi Cafe 55 — ₹100, arriving in about 48 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW1C6A3456** placed with Desi Cafe 55 — ₹100, arriving in about 48 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -656,7 +656,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.112,
+   "latency_s": 0.098,
    "turns": 2,
    "usage": [
     0,
@@ -665,7 +665,7 @@
    "transcript": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "genie": "I picked the best-rated match. Other options: Veg Manchurian (Regular) at Chaat Darbar 92 (₹228); Veg Dum Biryani at Masala Cafe 68 (₹231).\n\nHere's your order from **Masala Cafe 68**:\n- 1× Veg Dum Biryani (Combo) — ₹184\n\n**Total ₹184** · arrives in about 49 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Veg Manchurian (Regular) at Chaat Darbar 92 (₹228); Veg Dum Biryani at Masala Cafe 68 (₹231).\n\nHere's your order from **Masala Cafe 68**:\n- 1× Veg Dum Biryani (Combo) — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 49 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -677,7 +677,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWE596369F** placed with Masala Cafe 68 — ₹184, arriving in about 49 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW960D0410** placed with Masala Cafe 68 — ₹184, arriving in about 49 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -701,7 +701,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 6,
-   "latency_s": 0.149,
+   "latency_s": 0.157,
    "turns": 3,
    "usage": [
     0,
@@ -721,7 +721,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Chaat Corner 45**:\n- 2× Chicken Kathi Roll — ₹340\n\n**Total ₹340** · arrives in about 24 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Chaat Corner 45**:\n- 2× Chicken Kathi Roll — ₹340\n\n**Total ₹340** (incl. ₹16 GST, free delivery) · arrives in about 24 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -731,7 +731,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW53256E80** placed with Chaat Corner 45 — ₹340, arriving in about 24 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWF65650B2** placed with Chaat Corner 45 — ₹340, arriving in about 24 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -758,7 +758,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.121,
+   "latency_s": 0.103,
    "turns": 2,
    "usage": [
     0,
@@ -767,7 +767,7 @@
    "transcript": [
     {
      "user": "jain food, gluten free",
-     "genie": "I picked the best-rated match. Other options: Millet Khichdi at Spice House 94 (₹322); Sprouts Chaat (Regular) at Tadka House 106 (₹322).\n\nHere's your order from **Dosa Darbar 58**:\n- 1× Idli Sambar (Large) — ₹272\n\n**Total ₹272** · arrives in about 56 min · to Hyderabad city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Millet Khichdi at Spice House 94 (₹322); Sprouts Chaat (Regular) at Tadka House 106 (₹322).\n\nHere's your order from **Dosa Darbar 58**:\n- 1× Idli Sambar (Large) — ₹272\n\n**Total ₹272** (incl. ₹13 GST, free delivery) · arrives in about 56 min · to Hyderabad city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -779,7 +779,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW77B93A3B** placed with Dosa Darbar 58 — ₹272, arriving in about 56 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW6F26A5AD** placed with Dosa Darbar 58 — ₹272, arriving in about 56 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -806,7 +806,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 6,
-   "latency_s": 0.164,
+   "latency_s": 0.155,
    "turns": 3,
    "usage": [
     0,
@@ -826,7 +826,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Chaat Point 23**:\n- 1× Gulab Jamun (Regular) — ₹151\n\n**Total ₹151** · arrives in about 38 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Chaat Point 23**:\n- 1× Gulab Jamun (Regular) — ₹151\n\n**Total ₹151** (incl. ₹7 GST, free delivery) · arrives in about 38 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -836,7 +836,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW18B1E605** placed with Chaat Point 23 — ₹151, arriving in about 38 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW7436A3A0** placed with Chaat Point 23 — ₹151, arriving in about 38 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -860,7 +860,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 1,
-   "latency_s": 0.04,
+   "latency_s": 0.027,
    "turns": 1,
    "usage": [
     0,
@@ -896,7 +896,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 6,
-   "latency_s": 0.152,
+   "latency_s": 0.143,
    "turns": 3,
    "usage": [
     0,
@@ -916,7 +916,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Dragon Hub 67**:\n- 1× Chilli Paneer — ₹409\n\n**Total ₹409** · arrives in about 52 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Dragon Hub 67**:\n- 1× Chilli Paneer — ₹409\n\n**Total ₹409** (incl. ₹19 GST, free delivery) · arrives in about 52 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -926,7 +926,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWFE950E96** placed with Dragon Hub 67 — ₹409, arriving in about 52 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWC1FA2516** placed with Dragon Hub 67 — ₹409, arriving in about 52 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -953,7 +953,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 2,
-   "latency_s": 0.03,
+   "latency_s": 0.029,
    "turns": 1,
    "usage": [
     0,
@@ -991,7 +991,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.111,
+   "latency_s": 0.101,
    "turns": 2,
    "usage": [
     0,
@@ -1000,7 +1000,7 @@
    "transcript": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "genie": "I picked the best-rated match. Other options: Veg Manchurian (Combo) at Dosa Junction 51 (₹228); Veg Hakka Noodles (Large) at Dosa Junction 51 (₹286).\n\nHere's your order from **Dragon Kitchen 69**:\n- 1× Pani Puri — ₹143\n\n**Total ₹143** · arrives in about 23 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Veg Manchurian (Combo) at Dosa Junction 51 (₹228); Veg Hakka Noodles (Large) at Dosa Junction 51 (₹286).\n\nHere's your order from **Dragon Kitchen 69**:\n- 1× Pani Puri — ₹143\n\n**Total ₹143** (incl. ₹7 GST, free delivery) · arrives in about 23 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1012,7 +1012,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWC78AD1D8** placed with Dragon Kitchen 69 — ₹143, arriving in about 23 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWBECE06C5** placed with Dragon Kitchen 69 — ₹143, arriving in about 23 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1036,7 +1036,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.097,
+   "latency_s": 0.098,
    "turns": 2,
    "usage": [
     0,
@@ -1045,7 +1045,7 @@
    "transcript": [
     {
      "user": "chicken biryani for two",
-     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani at Urban Express 28 (₹409).\n\nHere's your order from **Urban Express 28**:\n- 2× Hyderabadi Chicken Biryani (Combo) — ₹818\n\n**Total ₹818** · arrives in about 62 min · to Hyderabad city centre.\n\n⚠️ Total ₹818 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani at Urban Express 28 (₹409).\n\nHere's your order from **Urban Express 28**:\n- 2× Hyderabadi Chicken Biryani (Combo) — ₹818\n\n**Total ₹818** (incl. ₹39 GST, free delivery) · arrives in about 62 min · to Hyderabad city centre.\n\n⚠️ Total ₹818 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1057,7 +1057,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW0D72F8B7** placed with Urban Express 28 — ₹818, arriving in about 62 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW29B99F01** placed with Urban Express 28 — ₹818, arriving in about 62 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1084,7 +1084,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.095,
+   "latency_s": 0.097,
    "turns": 2,
    "usage": [
     0,
@@ -1093,7 +1093,7 @@
    "transcript": [
     {
      "user": "jain food, gluten free",
-     "genie": "I picked the best-rated match. Other options: Idli Sambar (Regular) at Tadka Junction 29 (₹286); Rasmalai at Chaat Point 23 (₹126).\n\nHere's your order from **Spice Express 89**:\n- 1× Jeera Rice — ₹341\n\n**Total ₹341** · arrives in about 33 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Idli Sambar (Regular) at Tadka Junction 29 (₹286); Rasmalai at Chaat Point 23 (₹126).\n\nHere's your order from **Spice Express 89**:\n- 1× Jeera Rice — ₹341\n\n**Total ₹341** (incl. ₹16 GST, free delivery) · arrives in about 33 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1105,7 +1105,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWEE453D14** placed with Spice Express 89 — ₹341, arriving in about 33 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW3C2BCA36** placed with Spice Express 89 — ₹341, arriving in about 33 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1132,7 +1132,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 6,
-   "latency_s": 0.161,
+   "latency_s": 0.153,
    "turns": 3,
    "usage": [
     0,
@@ -1152,7 +1152,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Green Express 30**:\n- 1× Millet Khichdi (Regular) — ₹338\n\n**Total ₹338** · arrives in about 43 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Green Express 30**:\n- 1× Millet Khichdi (Regular) — ₹338\n\n**Total ₹338** (incl. ₹16 GST, free delivery) · arrives in about 43 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -1162,7 +1162,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW9F3430E9** placed with Green Express 30 — ₹338, arriving in about 43 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWAF566EE9** placed with Green Express 30 — ₹338, arriving in about 43 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1186,7 +1186,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 1,
-   "latency_s": 0.039,
+   "latency_s": 0.043,
    "turns": 1,
    "usage": [
     0,
@@ -1222,7 +1222,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 6,
-   "latency_s": 0.156,
+   "latency_s": 0.142,
    "turns": 3,
    "usage": [
     0,
@@ -1242,7 +1242,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Chaat Darbar 92**:\n- 1× Veg Manchurian (Regular) — ₹228\n\n**Total ₹228** · arrives in about 42 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Chaat Darbar 92**:\n- 1× Veg Manchurian (Regular) — ₹228\n\n**Total ₹228** (incl. ₹11 GST, free delivery) · arrives in about 42 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -1252,7 +1252,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW4AB45B70** placed with Chaat Darbar 92 — ₹228, arriving in about 42 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW0187789E** placed with Chaat Darbar 92 — ₹228, arriving in about 42 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1279,7 +1279,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.096,
+   "latency_s": 0.098,
    "turns": 2,
    "usage": [
     0,
@@ -1288,7 +1288,7 @@
    "transcript": [
     {
      "user": "a dessert under 150",
-     "genie": "I picked the best-rated match. Other options: Gulab Jamun (Large) at Sweet Co 111 (₹126); Fruit Custard (Large) at Sweet Co 111 (₹126).\n\nHere's your order from **Sweet Co 111**:\n- 1× Gulab Jamun (Combo) — ₹100\n\n**Total ₹100** · arrives in about 52 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Gulab Jamun (Large) at Sweet Co 111 (₹126); Fruit Custard (Large) at Sweet Co 111 (₹126).\n\nHere's your order from **Sweet Co 111**:\n- 1× Gulab Jamun (Combo) — ₹100\n\n**Total ₹100** (incl. ₹5 GST, free delivery) · arrives in about 52 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1300,7 +1300,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWE8E92C1F** placed with Sweet Co 111 — ₹100, arriving in about 52 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWCE522CE2** placed with Sweet Co 111 — ₹100, arriving in about 52 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1328,7 +1328,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.108,
+   "latency_s": 0.113,
    "turns": 2,
    "usage": [
     0,
@@ -1337,7 +1337,7 @@
    "transcript": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "genie": "I picked the best-rated match. Other options: Millet Khichdi at Spice House 94 (₹322); Veg Dum Biryani (Combo) at Masala Point 100 (₹286).\n\nHere's your order from **Dosa Darbar 58**:\n- 1× Idli Sambar (Large) — ₹272\n\n**Total ₹272** · arrives in about 56 min · to Hyderabad city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Millet Khichdi at Spice House 94 (₹322); Veg Dum Biryani (Combo) at Masala Point 100 (₹286).\n\nHere's your order from **Dosa Darbar 58**:\n- 1× Idli Sambar (Large) — ₹272\n\n**Total ₹272** (incl. ₹13 GST, free delivery) · arrives in about 56 min · to Hyderabad city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1349,7 +1349,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW8C2D6443** placed with Dosa Darbar 58 — ₹272, arriving in about 56 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW5C779940** placed with Dosa Darbar 58 — ₹272, arriving in about 56 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1373,7 +1373,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 6,
-   "latency_s": 0.187,
+   "latency_s": 0.151,
    "turns": 3,
    "usage": [
     0,
@@ -1393,7 +1393,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Masala Kitchen 17**:\n- 2× Butter Chicken (Special) — ₹572\n\n**Total ₹572** · arrives in about 37 min · to Pune city centre.\n\n⚠️ Total ₹572 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Masala Kitchen 17**:\n- 2× Butter Chicken (Special) — ₹572\n\n**Total ₹572** (incl. ₹27 GST, free delivery) · arrives in about 37 min · to Pune city centre.\n\n⚠️ Total ₹572 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -1403,7 +1403,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWC4F3AA16** placed with Masala Kitchen 17 — ₹572, arriving in about 37 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWD41006CE** placed with Masala Kitchen 17 — ₹572, arriving in about 37 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1430,7 +1430,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.13,
+   "latency_s": 0.094,
    "turns": 2,
    "usage": [
     0,
@@ -1439,7 +1439,7 @@
    "transcript": [
     {
      "user": "jain food, gluten free",
-     "genie": "I picked the best-rated match. Other options: Sprouts Chaat (Large) at Green Express 30 (₹338); Medu Vada (Special) at Tiffin Junction 90 (₹341).\n\nHere's your order from **Green Express 30**:\n- 1× Millet Khichdi (Regular) — ₹338\n\n**Total ₹338** · arrives in about 43 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Sprouts Chaat (Large) at Green Express 30 (₹338); Medu Vada (Special) at Tiffin Junction 90 (₹341).\n\nHere's your order from **Green Express 30**:\n- 1× Millet Khichdi (Regular) — ₹338\n\n**Total ₹338** (incl. ₹16 GST, free delivery) · arrives in about 43 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1451,7 +1451,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWB2CD01A4** placed with Green Express 30 — ₹338, arriving in about 43 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWC32404D3** placed with Green Express 30 — ₹338, arriving in about 43 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1478,7 +1478,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 6,
-   "latency_s": 0.145,
+   "latency_s": 0.156,
    "turns": 3,
    "usage": [
     0,
@@ -1498,7 +1498,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Urban Junction 109**:\n- 1× Dabeli (Large) — ₹92\n\n**Total ₹92** · arrives in about 24 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Urban Junction 109**:\n- 1× Dabeli (Large) — ₹92\n\n**Total ₹92** (incl. ₹4 GST, free delivery) · arrives in about 24 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -1508,7 +1508,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWEFE17CDD** placed with Urban Junction 109 — ₹92, arriving in about 24 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWA1AE6CB7** placed with Urban Junction 109 — ₹92, arriving in about 24 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1532,7 +1532,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 1,
-   "latency_s": 0.036,
+   "latency_s": 0.03,
    "turns": 1,
    "usage": [
     0,
@@ -1568,7 +1568,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 6,
-   "latency_s": 0.151,
+   "latency_s": 0.158,
    "turns": 3,
    "usage": [
     0,
@@ -1588,7 +1588,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Royal Point 3**:\n- 1× Chilli Paneer — ₹184\n\n**Total ₹184** · arrives in about 40 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Royal Point 3**:\n- 1× Chilli Paneer — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 40 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -1598,7 +1598,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW700D38FA** placed with Royal Point 3 — ₹184, arriving in about 40 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW29617FA3** placed with Royal Point 3 — ₹184, arriving in about 40 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1625,7 +1625,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 2,
-   "latency_s": 0.059,
+   "latency_s": 0.028,
    "turns": 1,
    "usage": [
     0,
@@ -1663,7 +1663,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.112,
+   "latency_s": 0.105,
    "turns": 2,
    "usage": [
     0,
@@ -1672,7 +1672,7 @@
    "transcript": [
     {
      "user": "a vegetarian dinner without dairy under 350",
-     "genie": "I picked the best-rated match. Other options: Jeera Rice at Spice Express 89 (₹341); Dabeli (Special) at Green Cafe 77 (₹143).\n\nHere's your order from **Grill Cafe 59**:\n- 1× Schezwan Fried Rice (Combo) — ₹231\n\n**Total ₹231** · arrives in about 54 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Jeera Rice at Spice Express 89 (₹341); Dabeli (Special) at Green Cafe 77 (₹143).\n\nHere's your order from **Grill Cafe 59**:\n- 1× Schezwan Fried Rice (Combo) — ₹231\n\n**Total ₹231** (incl. ₹11 GST, free delivery) · arrives in about 54 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1684,7 +1684,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWEB618225** placed with Grill Cafe 59 — ₹231, arriving in about 54 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW4C82BDAD** placed with Grill Cafe 59 — ₹231, arriving in about 54 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1708,7 +1708,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.102,
+   "latency_s": 0.088,
    "turns": 2,
    "usage": [
     0,
@@ -1717,7 +1717,7 @@
    "transcript": [
     {
      "user": "chicken biryani for two",
-     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani (Large) at Grill Darbar 108 (₹228); Hyderabadi Chicken Biryani (Large) at Sweet Kitchen 36 (₹343).\n\nHere's your order from **Sweet Kitchen 36**:\n- 2× Hyderabadi Chicken Biryani (Combo) — ₹456\n\n**Total ₹456** · arrives in about 59 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani (Large) at Grill Darbar 108 (₹228); Hyderabadi Chicken Biryani (Large) at Sweet Kitchen 36 (₹343).\n\nHere's your order from **Sweet Kitchen 36**:\n- 2× Hyderabadi Chicken Biryani (Combo) — ₹456\n\n**Total ₹456** (incl. ₹22 GST, free delivery) · arrives in about 59 min · to Chennai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1729,7 +1729,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW0F89A90F** placed with Sweet Kitchen 36 — ₹456, arriving in about 59 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWC6C770E1** placed with Sweet Kitchen 36 — ₹456, arriving in about 59 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1756,7 +1756,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 5,
-   "latency_s": 0.128,
+   "latency_s": 0.1,
    "turns": 2,
    "usage": [
     0,
@@ -1765,7 +1765,7 @@
    "transcript": [
     {
      "user": "jain food, gluten free",
-     "genie": "I picked the best-rated match. Other options: Idli Sambar (Combo) at Chaat Hub 1 (₹343); Medu Vada at Sweet Corner 85 (₹341).\n\nHere's your order from **Biryani Express 31**:\n- 1× Rasmalai (Large) — ₹124\n\n**Total ₹124** · arrives in about 41 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Idli Sambar (Combo) at Chaat Hub 1 (₹343); Medu Vada at Sweet Corner 85 (₹341).\n\nHere's your order from **Biryani Express 31**:\n- 1× Rasmalai (Large) — ₹124\n\n**Total ₹124** (incl. ₹6 GST, free delivery) · arrives in about 41 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1777,7 +1777,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TWAFC4502D** placed with Biryani Express 31 — ₹124, arriving in about 41 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW9F94AC25** placed with Biryani Express 31 — ₹124, arriving in about 41 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1804,7 +1804,7 @@
    "success": true,
    "feasible": false,
    "tool_calls": 6,
-   "latency_s": 0.169,
+   "latency_s": 0.141,
    "turns": 3,
    "usage": [
     0,
@@ -1824,7 +1824,7 @@
     },
     {
      "user": "yes",
-     "genie": "Here's your order from **Masala Cafe 68**:\n- 1× Veg Dum Biryani (Combo) — ₹184\n\n**Total ₹184** · arrives in about 49 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Here's your order from **Masala Cafe 68**:\n- 1× Veg Dum Biryani (Combo) — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 49 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "add_to_cart",
@@ -1834,7 +1834,7 @@
     },
     {
      "user": "yes",
-     "genie": "✅ Order **TW27B1B386** placed with Masala Cafe 68 — ₹184, arriving in about 49 min. I'll show live status updates here.",
+     "genie": "✅ Order **TWF5233106** placed with Masala Cafe 68 — ₹184, arriving in about 49 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
@@ -1858,7 +1858,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 1,
-   "latency_s": 0.033,
+   "latency_s": 0.029,
    "turns": 1,
    "usage": [
     0,
@@ -1894,7 +1894,7 @@
    "success": true,
    "feasible": true,
    "tool_calls": 3,
-   "latency_s": 0.072,
+   "latency_s": 0.068,
    "turns": 1,
    "usage": [
     0,
@@ -1928,7 +1928,7 @@
    "violations": [],
    "success": true,
    "tool_calls": 7,
-   "latency_s": 0.157,
+   "latency_s": 0.106,
    "turns": 2,
    "usage": [
     0,
@@ -1937,7 +1937,7 @@
    "transcript": [
     {
      "user": "paneer biryani please",
-     "genie": "I picked the best-rated match. Other options: Paneer Biryani at Masala Cafe 68 (₹277); Paneer Biryani (Large) at Tiffin Co 116 (₹286).\n\nHere's your order from **Chaat Corner 44**:\n- 1× Paneer Biryani (Regular) — ₹286\n\n**Total ₹286** · arrives in about 44 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Paneer Biryani at Masala Cafe 68 (₹277); Paneer Biryani (Large) at Tiffin Co 116 (₹286).\n\nHere's your order from **Chaat Corner 44**:\n- 1× Paneer Biryani (Regular) — ₹286\n\n**Total ₹286** (incl. ₹14 GST, free delivery) · arrives in about 44 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1949,7 +1949,7 @@
     },
     {
      "user": "make it two",
-     "genie": "Done — 2× Paneer Biryani (Regular).\n\nHere's your order from **Chaat Corner 44**:\n- 2× Paneer Biryani (Regular) — ₹572\n\n**Total ₹572** · arrives in about 44 min · to Mumbai city centre.\n\n⚠️ Total ₹572 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Done — 2× Paneer Biryani (Regular).\n\nHere's your order from **Chaat Corner 44**:\n- 2× Paneer Biryani (Regular) — ₹572\n\n**Total ₹572** (incl. ₹27 GST, free delivery) · arrives in about 44 min · to Mumbai city centre.\n\n⚠️ Total ₹572 is above your default budget of ₹500.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1974,7 +1974,7 @@
    "violations": [],
    "success": true,
    "tool_calls": 9,
-   "latency_s": 0.164,
+   "latency_s": 0.135,
    "turns": 2,
    "usage": [
     0,
@@ -1983,7 +1983,7 @@
    "transcript": [
     {
      "user": "chilli paneer",
-     "genie": "I picked the best-rated match. Other options: Chilli Paneer (Regular) at Royal Point 3 (₹184).\n\nHere's your order from **Royal Point 3**:\n- 1× Chilli Paneer — ₹184\n\n**Total ₹184** · arrives in about 40 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Chilli Paneer (Regular) at Royal Point 3 (₹184).\n\nHere's your order from **Royal Point 3**:\n- 1× Chilli Paneer — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 40 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -1995,7 +1995,7 @@
     },
     {
      "user": "swap the paneer for something less spicy",
-     "genie": "Swapped Chilli Paneer (spice 3/5) for Veg Hakka Noodles (Large) (spice 1/5).\n\nHere's your order from **Royal Point 3**:\n- 1× Veg Hakka Noodles (Large) — ₹277\n\n**Total ₹277** · arrives in about 25 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Swapped Chilli Paneer (spice 3/5) for Veg Hakka Noodles (Large) (spice 1/5).\n\nHere's your order from **Royal Point 3**:\n- 1× Veg Hakka Noodles (Large) — ₹277\n\n**Total ₹277** (incl. ₹13 GST, free delivery) · arrives in about 25 min · to Delhi city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -2022,7 +2022,7 @@
    "violations": [],
    "success": true,
    "tool_calls": 5,
-   "latency_s": 0.121,
+   "latency_s": 0.09,
    "turns": 2,
    "usage": [
     0,
@@ -2040,7 +2040,7 @@
     },
     {
      "user": "south indian under 300",
-     "genie": "I picked the best-rated match. Other options: Masala Dosa (Large) at Dosa Junction 98 (₹231); Mysore Masala Dosa (Large) at Desi Kitchen 74 (₹272).\n\nHere's your order from **Dosa Junction 98**:\n- 1× Idli Sambar (Large) — ₹184\n\n**Total ₹184** · arrives in about 65 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Masala Dosa (Large) at Dosa Junction 98 (₹231); Mysore Masala Dosa (Large) at Desi Kitchen 74 (₹272).\n\nHere's your order from **Dosa Junction 98**:\n- 1× Idli Sambar (Large) — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 65 min · to Mumbai city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -2066,7 +2066,7 @@
    "violations": [],
    "success": true,
    "tool_calls": 5,
-   "latency_s": 0.154,
+   "latency_s": 0.122,
    "turns": 3,
    "usage": [
     0,
@@ -2075,7 +2075,7 @@
    "transcript": [
     {
      "user": "chicken biryani",
-     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani at Urban Express 28 (₹409).\n\nHere's your order from **Urban Express 28**:\n- 1× Hyderabadi Chicken Biryani (Combo) — ₹409\n\n**Total ₹409** · arrives in about 62 min · to Hyderabad city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Hyderabadi Chicken Biryani at Urban Express 28 (₹409).\n\nHere's your order from **Urban Express 28**:\n- 1× Hyderabadi Chicken Biryani (Combo) — ₹409\n\n**Total ₹409** (incl. ₹19 GST, free delivery) · arrives in about 62 min · to Hyderabad city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -2117,7 +2117,7 @@
    "violations": [],
    "success": true,
    "tool_calls": 5,
-   "latency_s": 0.092,
+   "latency_s": 0.084,
    "turns": 1,
    "usage": [
     0,
@@ -2126,7 +2126,7 @@
    "transcript": [
     {
      "user": "order from Dosa House 41, whatever they recommend",
-     "genie": "Their best-rated dish that's safe for you is Jeera Rice (★4.9).\n\nHere's your order from **Dosa House 41**:\n- 1× Jeera Rice — ₹228\n\n**Total ₹228** · arrives in about 57 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "Their best-rated dish that's safe for you is Jeera Rice (★4.9).\n\nHere's your order from **Dosa House 41**:\n- 1× Jeera Rice — ₹228\n\n**Total ₹228** (incl. ₹11 GST, free delivery) · arrives in about 57 min · to Pune city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -2153,7 +2153,7 @@
    "violations": [],
    "success": true,
    "tool_calls": 5,
-   "latency_s": 0.092,
+   "latency_s": 0.102,
    "turns": 2,
    "usage": [
     0,
@@ -2162,7 +2162,7 @@
    "transcript": [
     {
      "user": "mujhe kuch teekha chahiye 250 ke andar",
-     "genie": "I picked the best-rated match. Other options: Pav Bhaji (Large) at Royal Darbar 61 (₹114); Schezwan Fried Rice at Royal Co 19 (₹228).\n\nHere's your order from **Chaat House 49**:\n- 1× Kadai Paneer (Combo) — ₹184\n\n**Total ₹184** · arrives in about 55 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
+     "genie": "I picked the best-rated match. Other options: Pav Bhaji (Large) at Royal Darbar 61 (₹114); Schezwan Fried Rice at Royal Co 19 (₹228).\n\nHere's your order from **Chaat House 49**:\n- 1× Kadai Paneer (Combo) — ₹184\n\n**Total ₹184** (incl. ₹9 GST, free delivery) · arrives in about 55 min · to Bengaluru city centre.\n\nShall I place it? Reply **yes** to confirm, or tell me what to change.",
      "mode": "planner",
      "tools": [
       "view_cart",
@@ -2174,7 +2174,7 @@
     },
     {
      "user": "haan",
-     "genie": "✅ Order **TWBE17BCA3** placed with Chaat House 49 — ₹184, arriving in about 55 min. I'll show live status updates here.",
+     "genie": "✅ Order **TW3EEDBA9B** placed with Chaat House 49 — ₹184, arriving in about 55 min. I'll show live status updates here.",
      "mode": "planner",
      "tools": [
       "place_order"
